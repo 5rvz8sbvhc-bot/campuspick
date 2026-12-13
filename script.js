@@ -137,10 +137,7 @@ const ORDER_KEY = "campuspick_orders";  // 브라우저 저장소(localStorage) 
 // 3. 자주 쓰는 작은 함수들
 // =====================================================
 
-// 숫자를 "3,500원" 형태로 바꿈
-function won(number) {
-  return number.toLocaleString("ko-KR") + "원";
-}
+// won(), showToast()는 두 페이지가 같이 쓰므로 common.js에 있음
 
 // 거리(m)를 도보 시간(분)으로 바꿈 (사람은 1분에 약 70m 걸음)
 function walkMinutes(distance) {
@@ -171,13 +168,6 @@ function escapeHtml(text) {
   return div.innerHTML;
 }
 
-// 화면 아래에 알림 메시지를 2초 동안 표시
-function showToast(message) {
-  const toast = document.getElementById("toast");
-  toast.textContent = message;
-  toast.classList.add("show");
-  setTimeout(() => toast.classList.remove("show"), 2000);
-}
 
 // 팝업 창 열기 / 닫기
 function openModal(id) {
@@ -222,12 +212,12 @@ function renderCafes() {
 
   grid.innerHTML = list
     .map((cafe) => {
-      // 사진 위에 올릴 표시: 왼쪽은 영업 상태, 오른쪽은 도보 시간
+      // 그림 위에 올릴 표시: 왼쪽은 영업 상태, 오른쪽은 도보 시간
       const openChip = isOpen(cafe)
         ? '<span class="chip chip-open">● 영업 중</span>'
         : '<span class="chip chip-closed">영업 종료</span>';
       const badges = `
-        <div class="photo-badges">
+        <div class="art-badges">
           ${openChip}
           <span class="chip">🚶 ${walkMinutes(cafe.distance)}분</span>
         </div>`;
@@ -258,7 +248,7 @@ function renderCafes() {
 // =====================================================
 function openMenu(cafeId) {
   const cafe = findCafe(cafeId);
-  // 메뉴마다 사진 카드 하나씩
+  // 메뉴마다 그림 카드 하나씩
   const cards = cafe.menu
     .map(
       (item, index) => `
@@ -273,7 +263,7 @@ function openMenu(cafeId) {
     )
     .join("");
 
-  // 위에는 카페 대표 사진, 아래에는 메뉴 목록
+  // 위에는 카페 외관 그림, 아래에는 메뉴 목록
   document.getElementById("menuContent").innerHTML = `
     ${storefrontHtml(cafe, "menu-cover")}
     <div class="menu-inner">

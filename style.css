@@ -32,6 +32,7 @@ body {
   background: var(--bg);
   line-height: 1.6;
   letter-spacing: -0.01em;
+  word-break: keep-all; /* 한글이 단어 중간에서 줄바꿈되지 않게 */
   -webkit-font-smoothing: antialiased;
 }
 
@@ -180,7 +181,7 @@ img {
 
 .hero-inner {
   display: grid;
-  grid-template-columns: 1.05fr 1fr; /* 왼쪽 글, 오른쪽 사진 */
+  grid-template-columns: 1.05fr 1fr; /* 왼쪽 글, 오른쪽 그림 */
   gap: 56px;
   align-items: center;
 }
@@ -247,15 +248,15 @@ img {
   gap: 16px;
 }
 
-.hero-visual .photo {
+.hero-visual .art {
   aspect-ratio: 4 / 3;
 }
 
-.hero-visual .photo:nth-child(even) {
+.hero-visual .art:nth-child(even) {
   transform: translateY(24px); /* 엇갈리게 배치 */
 }
 
-.hero-visual .photo {
+.hero-visual .art {
   border-radius: var(--radius);
   box-shadow: var(--shadow);
 }
@@ -263,7 +264,7 @@ img {
 /* =====================================================
    그림 칸 공통 (illustrations.js에서 그린 SVG가 들어감)
    ===================================================== */
-.photo {
+.art {
   position: relative;
   overflow: hidden;
   display: flex;
@@ -272,7 +273,7 @@ img {
   background: var(--soft);
 }
 
-.photo svg {
+.art svg {
   width: 100%;
   height: 100%;
   display: block;
@@ -280,8 +281,8 @@ img {
 }
 
 /* 메뉴 그림은 칸 안에 여백을 두고 가운데 */
-.menu-card .photo svg,
-.cart-row .photo svg {
+.menu-card .art svg,
+.cart-row .art svg {
   width: 82%;
   height: 82%;
 }
@@ -405,20 +406,20 @@ img {
   box-shadow: var(--shadow-hover);
 }
 
-.cafe-card:hover .photo svg {
+.cafe-card:hover .art svg {
   transform: scale(1.06); /* 마우스를 올리면 그림이 살짝 확대 */
 }
 
-.menu-card:hover .photo svg {
+.menu-card:hover .art svg {
   transform: scale(1.08) rotate(-2deg);
 }
 
-.cafe-card .photo {
+.cafe-card .art {
   aspect-ratio: 4 / 3;
 }
 
-/* 사진 위에 올라가는 작은 표시들 */
-.photo-badges {
+/* 그림 위에 올라가는 작은 표시들 */
+.art-badges {
   position: absolute;
   top: 12px;
   left: 12px;
@@ -903,7 +904,7 @@ img {
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
 }
 
-/* 메뉴 창: 위에 큰 카페 사진 */
+/* 메뉴 창: 위에 큰 카페 그림 */
 .menu-modal {
   padding: 0;
 }
@@ -921,7 +922,7 @@ img {
   font-weight: 800;
 }
 
-/* 메뉴 목록: 사진 + 이름 + 가격 + 담기 */
+/* 메뉴 목록: 그림 + 이름 + 가격 + 담기 */
 .menu-list {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -935,7 +936,7 @@ img {
   overflow: hidden;
 }
 
-.menu-card .photo {
+.menu-card .art {
   aspect-ratio: 4 / 3;
   font-size: 40px;
 }
@@ -974,7 +975,7 @@ img {
   border-bottom: 1px solid var(--line);
 }
 
-.cart-row .photo {
+.cart-row .art {
   width: 56px;
   height: 56px;
   border-radius: 12px;
@@ -1090,10 +1091,10 @@ img {
    ===================================================== */
 @media (max-width: 900px) {
   .hero-inner {
-    grid-template-columns: 1fr; /* 글 아래에 사진 */
+    grid-template-columns: 1fr; /* 글 아래에 그림 */
   }
 
-  .hero-visual .photo:nth-child(even) {
+  .hero-visual .art:nth-child(even) {
     transform: none;
   }
 

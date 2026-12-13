@@ -308,7 +308,7 @@ const menuArt = {
 // 메뉴 일러스트 HTML (목록에 없는 메뉴는 기본 커피잔)
 function menuArtHtml(name, extraClass = "") {
   const [bg, draw] = menuArt[name] || ["#efe3d4", () => hotCup({ liquid: "#3a2318" })];
-  return `<div class="photo art ${extraClass}" style="background:${bg}">${draw()}</div>`;
+  return `<div class="art ${extraClass}" style="background:${bg}">${draw()}</div>`;
 }
 
 // =====================================================
@@ -358,5 +358,5 @@ function storefront(cafe) {
 
 // 카페 외관 HTML
 function storefrontHtml(cafe, extraClass = "", inside = "") {
-  return `<div class="photo art ${extraClass}">${storefront(cafe)}${inside}</div>`;
+  return `<div class="art ${extraClass}">${storefront(cafe)}${inside}</div>`;
 }

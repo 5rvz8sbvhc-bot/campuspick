@@ -5,6 +5,7 @@
   <!-- 휴대폰에서도 화면 폭에 맞게 보이도록 설정 -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>캠퍼스픽 | 한남대 카페 예약·픽업</title>
+  <meta name="description" content="한남대학교 주변 카페 메뉴를 한 곳에서 보고 미리 주문한 뒤 원하는 시간에 픽업하는 서비스">
   <!-- 깔끔한 한글 글꼴(Pretendard)을 인터넷에서 불러옴 -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
   <link rel="stylesheet" href="style.css">
@@ -24,7 +25,7 @@
         <!-- 사장님용 페이지(partner.html)로 이동 -->
         <a href="partner.html" class="header-link"><span class="hide-mobile">사장님 </span>입점 안내 →</a>
         <!-- 장바구니 버튼: 담은 개수가 숫자로 표시됨 -->
-        <button class="cart-button" id="openCart">🛒 <span id="cartCount">0</span></button>
+        <button class="cart-button" id="openCart" aria-label="장바구니 열기">🛒 <span id="cartCount">0</span></button>
       </div>
     </div>
   </header>
@@ -46,7 +47,7 @@
           <div><strong>도보 10분</strong><span>정문 기준 최대 거리</span></div>
         </div>
       </div>
-      <!-- 오른쪽: 카페 사진 모음 (script.js에서 채움) -->
+      <!-- 오른쪽: 카페 외관 그림 모음 (script.js에서 채움) -->
       <div class="hero-visual" id="heroVisual"></div>
     </div>
   </section>
@@ -150,7 +151,7 @@
   <!-- ===== 카페 메뉴 창 (처음엔 숨김) ===== -->
   <div class="modal" id="menuModal">
     <div class="modal-box menu-modal">
-      <button class="modal-close" data-close="menuModal">✕</button>
+      <button class="modal-close" data-close="menuModal" aria-label="닫기">✕</button>
       <div id="menuContent"></div>
     </div>
   </div>
@@ -158,7 +159,7 @@
   <!-- ===== 장바구니 / 주문 창 (처음엔 숨김) ===== -->
   <div class="modal" id="cartModal">
     <div class="modal-box">
-      <button class="modal-close" data-close="cartModal">✕</button>
+      <button class="modal-close" data-close="cartModal" aria-label="닫기">✕</button>
       <h2>장바구니</h2>
       <div id="cartContent"></div>
 
@@ -176,7 +177,8 @@
   <!-- 화면 아래에 잠깐 뜨는 알림 메시지 -->
   <div class="toast" id="toast"></div>
 
-  <!-- 일러스트 그리는 코드를 먼저 불러오고, 그다음 화면 동작 코드를 불러옴 -->
+  <!-- 공통 함수 → 일러스트 → 화면 동작 순서로 불러옴 -->
+  <script src="common.js"></script>
   <script src="illustrations.js"></script>
   <script src="script.js"></script>
 </body>

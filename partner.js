@@ -6,18 +6,7 @@ const COMMISSION_RATE = 0.03;     // 캠퍼스픽 수수료 3%
 const DELIVERY_APP_RATE = 0.10;   // 비교용 배달앱 수수료 10% (가정)
 const APPLY_KEY = "campuspick_applications"; // 신청서를 저장할 이름
 
-// 숫자를 "3,500원" 형태로 바꿈
-function won(number) {
-  return Math.round(number).toLocaleString("ko-KR") + "원";
-}
-
-// 화면 아래에 알림 메시지를 잠깐 표시
-function showToast(message) {
-  const toast = document.getElementById("toast");
-  toast.textContent = message;
-  toast.classList.add("show");
-  setTimeout(() => toast.classList.remove("show"), 2500);
-}
+// won(), showToast()는 common.js에 있음
 
 // ---------- 1. 예상 수익 계산기 ----------
 function updateCalculator() {
