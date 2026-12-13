@@ -496,23 +496,7 @@ function renderOrders() {
 }
 
 // =====================================================
-// 8. 입점 수수료 계산기 (사업 모델 설명용)
-// =====================================================
-const COMMISSION_RATE = 0.03; // 수수료 3%
-
-function updateCalculator() {
-  const orders = Number(document.getElementById("calcOrders").value);
-  const price = Number(document.getElementById("calcPrice").value);
-  const monthlySales = orders * price * 30;            // 한 달 픽업 매출
-  const monthlyFee = Math.round(monthlySales * COMMISSION_RATE); // 한 달 수수료
-
-  document.getElementById("calcResult").innerHTML =
-    `한 달 픽업 매출 약 <strong>${won(monthlySales)}</strong> 중 ` +
-    `수수료는 <strong>${won(monthlyFee)}</strong> (3%)`;
-}
-
-// =====================================================
-// 9. 페이지가 열리면 실행되는 부분 (이벤트 연결)
+// 8. 페이지가 열리면 실행되는 부분 (이벤트 연결)
 // =====================================================
 
 // 카테고리 버튼 클릭
@@ -543,10 +527,6 @@ document.querySelectorAll(".modal").forEach((modal) => {
   });
 });
 
-// 계산기 입력값이 바뀔 때마다 다시 계산
-document.getElementById("calcOrders").addEventListener("input", updateCalculator);
-document.getElementById("calcPrice").addEventListener("input", updateCalculator);
-
 // 메인 배너 오른쪽 그림 모음: 평점 높은 카페 4곳
 function renderHeroVisual() {
   const top4 = [...cafes].sort((a, b) => b.rating - a.rating).slice(0, 4);
@@ -560,4 +540,3 @@ document.getElementById("statCafes").textContent = cafes.length + "곳";
 renderHeroVisual();
 renderCafes();
 renderOrders();
-updateCalculator();
