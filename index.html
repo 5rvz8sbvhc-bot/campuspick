@@ -5,6 +5,8 @@
   <!-- 휴대폰에서도 화면 폭에 맞게 보이도록 설정 -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>캠퍼스픽 | 한남대 카페 예약·픽업</title>
+  <!-- 깔끔한 한글 글꼴(Pretendard)을 인터넷에서 불러옴 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -26,24 +28,35 @@
 
   <!-- ===== 메인 배너 ===== -->
   <section class="hero">
-    <div class="container">
-      <p class="hero-tag">한남대학교 주변 카페 통합 예약 서비스</p>
-      <h1>줄 서지 말고,<br>수업 끝나자마자 픽업하세요</h1>
-      <p class="hero-desc">오정동 일대 카페 메뉴를 한 곳에서 보고, 미리 주문하고, 원하는 시간에 바로 받아 가세요.</p>
-      <a href="#cafes" class="btn btn-primary">카페 둘러보기</a>
-      <div class="hero-stats">
-        <div><strong id="statCafes">0</strong><span>제휴 카페</span></div>
-        <div><strong>도보 10분</strong><span>정문 기준 최대 거리</span></div>
-        <div><strong>0원</strong><span>이용 수수료 (고객)</span></div>
+    <div class="container hero-inner">
+      <!-- 왼쪽: 소개 글 -->
+      <div class="hero-text">
+        <p class="hero-tag">한남대학교 주변 카페 통합 예약 서비스</p>
+        <h1>줄 서지 말고,<br><span class="accent">수업 끝나자마자</span> 픽업하세요</h1>
+        <p class="hero-desc">오정동 일대 카페 메뉴를 한 곳에서 보고, 미리 주문하고, 원하는 시간에 바로 받아 가세요.</p>
+        <div class="hero-buttons">
+          <a href="#cafes" class="btn btn-primary">카페 둘러보기</a>
+          <a href="#partner" class="btn btn-ghost">사장님 입점 안내</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong id="statCafes">0</strong><span>제휴 카페</span></div>
+          <div><strong>도보 10분</strong><span>정문 기준 최대 거리</span></div>
+          <div><strong>0원</strong><span>이용 수수료 (고객)</span></div>
+        </div>
       </div>
+      <!-- 오른쪽: 카페 사진 모음 (script.js에서 채움) -->
+      <div class="hero-visual" id="heroVisual"></div>
     </div>
   </section>
 
   <!-- ===== 카페 목록 ===== -->
   <section class="section" id="cafes">
     <div class="container">
-      <h2>카페 찾기</h2>
-      <p class="section-desc">카테고리를 고르거나 이름으로 검색해 보세요.</p>
+      <div class="section-head">
+        <p class="eyebrow">CAFES</p>
+        <h2>카페 찾기</h2>
+        <p class="section-desc">카테고리를 고르거나 이름으로 검색해 보세요.</p>
+      </div>
 
       <!-- 검색창과 정렬 -->
       <div class="toolbar">
@@ -73,7 +86,11 @@
   <!-- ===== 이용 방법 ===== -->
   <section class="section section-light" id="how">
     <div class="container">
-      <h2>이용 방법</h2>
+      <div class="section-head">
+        <p class="eyebrow">HOW IT WORKS</p>
+        <h2>이용 방법</h2>
+        <p class="section-desc">세 단계면 충분해요.</p>
+      </div>
       <div class="steps">
         <div class="step">
           <span class="step-num">1</span>
@@ -97,8 +114,11 @@
   <!-- ===== 입점 안내 (사업 모델) ===== -->
   <section class="section" id="partner">
     <div class="container">
-      <h2>사장님, 캠퍼스픽에 입점하세요</h2>
-      <p class="section-desc">점심시간과 수업 사이 쉬는 시간에 몰리는 주문을 미리 받아 회전율을 높여 보세요.</p>
+      <div class="section-head">
+        <p class="eyebrow">FOR PARTNERS</p>
+        <h2>사장님, 캠퍼스픽에 입점하세요</h2>
+        <p class="section-desc">점심시간과 수업 사이 쉬는 시간에 몰리는 주문을 미리 받아 회전율을 높여 보세요.</p>
+      </div>
       <div class="partner-grid">
         <div class="partner-card">
           <h3>💰 수익 구조</h3>
@@ -126,8 +146,11 @@
   <!-- ===== 내 주문 내역 ===== -->
   <section class="section section-light" id="orders">
     <div class="container">
-      <h2>내 주문</h2>
-      <p class="section-desc">이 브라우저에서 주문한 내역이 저장돼요.</p>
+      <div class="section-head">
+        <p class="eyebrow">MY ORDERS</p>
+        <h2>내 주문</h2>
+        <p class="section-desc">이 브라우저에서 주문한 내역이 저장돼요.</p>
+      </div>
       <div id="orderList"></div>
     </div>
   </section>
@@ -136,13 +159,12 @@
   <footer class="footer">
     <div class="container">
       <p><strong>캠퍼스픽</strong> · 대전광역시 대덕구 오정동 한남대학교 일대</p>
-      <p class="notice">※ 이 사이트는 비즈니스 프로그래밍 기초 기말 프로젝트용 가상 서비스입니다. 등장하는 카페, 메뉴, 가격, 평점은 모두 가상이며 실제 주문은 이루어지지 않습니다.</p>
-    </div>
+      <p class="notice">※ 이 사이트는 비즈니스 프로그래밍 기초 기말 프로젝트용 가상 서비스입니다. 등장하는 카페, 메뉴, 가격, 평점은 모두 가상이며 실제 주문은 이루어지지 않습니다.</p>    </div>
   </footer>
 
   <!-- ===== 카페 메뉴 창 (처음엔 숨김) ===== -->
   <div class="modal" id="menuModal">
-    <div class="modal-box">
+    <div class="modal-box menu-modal">
       <button class="modal-close" data-close="menuModal">✕</button>
       <div id="menuContent"></div>
     </div>
@@ -169,6 +191,8 @@
   <!-- 화면 아래에 잠깐 뜨는 알림 메시지 -->
   <div class="toast" id="toast"></div>
 
+  <!-- 일러스트 그리는 코드를 먼저 불러오고, 그다음 화면 동작 코드를 불러옴 -->
+  <script src="illustrations.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

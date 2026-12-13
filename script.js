@@ -222,23 +222,31 @@ function renderCafes() {
 
   grid.innerHTML = list
     .map((cafe) => {
-      const openBadge = isOpen(cafe)
-        ? '<span class="badge">영업 중</span>'
-        : '<span class="badge badge-closed">영업 종료</span>';
+      // 사진 위에 올릴 표시: 왼쪽은 영업 상태, 오른쪽은 도보 시간
+      const openChip = isOpen(cafe)
+        ? '<span class="chip chip-open">● 영업 중</span>'
+        : '<span class="chip chip-closed">영업 종료</span>';
+      const badges = `
+        <div class="photo-badges">
+          ${openChip}
+          <span class="chip">🚶 ${walkMinutes(cafe.distance)}분</span>
+        </div>`;
       const tags = cafe.tags.map((tag) => `<span class="badge">${tag}</span>`).join("");
+
+      // 카드 전체를 누르면 메뉴 창이 열림
       return `
-        <div class="cafe-card">
-          <div class="cafe-image" style="background:${cafe.color}">${cafe.emoji}</div>
+        <div class="cafe-card" onclick="openMenu(${cafe.id})">
+          ${storefrontHtml(cafe, "", badges)}
           <div class="cafe-body">
-            <h3>${cafe.name}</h3>
+            <div class="cafe-title">
+              <h3>${cafe.name}</h3>
+              <span class="rating">⭐ ${cafe.rating}</span>
+            </div>
             <p class="cafe-meta">
-              ${cafe.category} · ⭐ ${cafe.rating} · 정문에서 도보 ${walkMinutes(cafe.distance)}분<br>
-              ${cafe.open}:00 ~ ${cafe.close}:00 · 평균 ${won(averagePrice(cafe))}
+              ${cafe.category} · ${cafe.open}:00 ~ ${cafe.close}:00 · 평균 ${won(averagePrice(cafe))}
             </p>
             <p class="cafe-desc">${cafe.desc}</p>
-            <p>${openBadge}${tags}</p>
-            <br>
-            <button class="btn btn-primary btn-small" onclick="openMenu(${cafe.id})">메뉴 보고 주문하기</button>
+            <div class="tags">${tags}</div>
           </div>
         </div>`;
     })
@@ -250,25 +258,31 @@ function renderCafes() {
 // =====================================================
 function openMenu(cafeId) {
   const cafe = findCafe(cafeId);
-  const rows = cafe.menu
+  // 메뉴마다 사진 카드 하나씩
+  const cards = cafe.menu
     .map(
       (item, index) => `
-      <div class="menu-row">
-        <div>
-          <strong>${item.name}</strong><br>
+      <div class="menu-card">
+        ${menuArtHtml(item.name)}
+        <div class="menu-card-body">
+          <strong>${item.name}</strong>
           <span class="menu-price">${won(item.price)}</span>
+          <button class="btn btn-primary btn-small" onclick="addToCart(${cafe.id}, ${index})">+ 담기</button>
         </div>
-        <button class="btn btn-primary btn-small" onclick="addToCart(${cafe.id}, ${index})">담기</button>
       </div>`
     )
     .join("");
 
+  // 위에는 카페 대표 사진, 아래에는 메뉴 목록
   document.getElementById("menuContent").innerHTML = `
-    <h2>${cafe.emoji} ${cafe.name}</h2>
-    <p class="cafe-meta">${cafe.desc}</p>
-    ${rows}
-    <br>
-    <button class="btn btn-primary btn-full" onclick="closeModal('menuModal'); openCart();">장바구니 보기</button>
+    ${storefrontHtml(cafe, "menu-cover")}
+    <div class="menu-inner">
+      <h2>${cafe.name}</h2>
+      <p class="cafe-meta">⭐ ${cafe.rating} · ${cafe.category} · 정문에서 도보 ${walkMinutes(cafe.distance)}분 · ${cafe.open}:00 ~ ${cafe.close}:00</p>
+      <p>${cafe.desc}</p>
+      <div class="menu-list">${cards}</div>
+      <button class="btn btn-primary btn-full" onclick="closeModal('menuModal'); openCart();">장바구니 보기</button>
+    </div>
   `;
   openModal("menuModal");
 }
@@ -338,7 +352,8 @@ function renderCart() {
     const qty = cart.items[index];
     rows += `
       <div class="cart-row">
-        <div><strong>${item.name}</strong><br><span class="menu-price">${won(item.price * qty)}</span></div>
+        ${menuArtHtml(item.name)}
+        <div class="cart-row-info"><strong>${item.name}</strong><br><span class="menu-price">${won(item.price * qty)}</span></div>
         <div class="qty">
           <button onclick="changeQty(${index}, -1)">−</button>
           <span>${qty}</span>
@@ -350,7 +365,7 @@ function renderCart() {
   content.innerHTML = `
     <p class="cafe-meta">${cafe.emoji} ${cafe.name}에서 픽업</p>
     ${rows}
-    <p class="cart-total">합계 ${won(cartSummary().total)}</p>
+    <p class="cart-total"><span>합계</span><span>${won(cartSummary().total)}</span></p>
   `;
   form.style.display = "block";
   fillPickupTimes(cafe);
@@ -532,8 +547,17 @@ document.querySelectorAll(".modal").forEach((modal) => {
 document.getElementById("calcOrders").addEventListener("input", updateCalculator);
 document.getElementById("calcPrice").addEventListener("input", updateCalculator);
 
+// 메인 배너 오른쪽 그림 모음: 평점 높은 카페 4곳
+function renderHeroVisual() {
+  const top4 = [...cafes].sort((a, b) => b.rating - a.rating).slice(0, 4);
+  document.getElementById("heroVisual").innerHTML = top4
+    .map((cafe) => storefrontHtml(cafe))
+    .join("");
+}
+
 // 처음 화면 그리기
 document.getElementById("statCafes").textContent = cafes.length + "곳";
+renderHeroVisual();
 renderCafes();
 renderOrders();
 updateCalculator();
