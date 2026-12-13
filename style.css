@@ -901,6 +901,7 @@ img {
 /* 메뉴 창: 위에 큰 카페 그림 */
 .menu-modal {
   padding: 0;
+  max-width: 760px; /* 메뉴가 많아서 다른 창보다 넓게 */
 }
 
 .menu-cover {
@@ -919,8 +920,8 @@ img {
 /* 메뉴 목록: 그림 + 이름 + 가격 + 담기 */
 .menu-list {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 14px;
+  grid-template-columns: repeat(3, 1fr); /* 한 줄에 3개 */
+  gap: 12px;
   margin: 20px 0;
 }
 
@@ -1160,5 +1161,13 @@ img {
 
   .cta-banner {
     padding: 32px 28px;
+  }
+
+  .menu-list {
+    grid-template-columns: 1fr 1fr; /* 좁은 화면에서는 메뉴 2개씩 */
+  }
+
+  .menu-inner {
+    padding: 20px;
   }
 }
