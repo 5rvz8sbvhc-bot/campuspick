@@ -807,6 +807,11 @@ img {
   margin-bottom: 8px;
 }
 
+.back-area {
+  text-align: center;
+  margin-top: 40px;
+}
+
 .apply-points {
   list-style: none;
   margin-top: 24px;
@@ -1150,7 +1155,12 @@ img {
   }
 
   .header-link {
-    display: none; /* 좁은 화면에서는 장바구니만 */
+    font-size: 13px; /* 좁은 화면에서는 작게 */
+    padding: 6px 10px;
+  }
+
+  .hide-mobile {
+    display: none; /* 좁은 화면에서는 글자 일부를 숨겨 짧게 */
   }
 
   .cta-banner {
