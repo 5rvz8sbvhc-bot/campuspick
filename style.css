@@ -1,0 +1,517 @@
+/* ===== 기본 설정 ===== */
+/* 자주 쓰는 색을 변수로 저장해 두면 한 곳만 바꿔도 전체 색이 바뀜 */
+:root {
+  --brown: #6b4226;
+  --brown-dark: #4a2c18;
+  --cream: #fdf6ee;
+  --beige: #f3e6d6;
+  --text: #2d2a26;
+  --gray: #7a726a;
+  --white: #ffffff;
+}
+
+* {
+  box-sizing: border-box; /* 테두리와 여백을 크기 계산에 포함 */
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Pretendard", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  color: var(--text);
+  background: var(--white);
+  line-height: 1.6;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* 내용을 가운데 정렬하고 최대 너비를 제한 */
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ===== 버튼 ===== */
+.btn {
+  display: inline-block;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: var(--brown);
+  color: var(--white);
+}
+
+.btn-primary:hover {
+  background: var(--brown-dark);
+}
+
+.btn-small {
+  padding: 6px 12px;
+  font-size: 14px;
+}
+
+.btn-full {
+  width: 100%;
+}
+
+/* ===== 상단 메뉴 ===== */
+.header {
+  position: sticky; /* 스크롤해도 위에 붙어 있음 */
+  top: 0;
+  background: var(--white);
+  border-bottom: 1px solid var(--beige);
+  z-index: 10;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--brown);
+}
+
+.nav a {
+  margin: 0 12px;
+  font-weight: 500;
+}
+
+.nav a:hover {
+  color: var(--brown);
+}
+
+.cart-button {
+  background: var(--beige);
+  border: none;
+  border-radius: 20px;
+  padding: 8px 16px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+/* ===== 메인 배너 ===== */
+.hero {
+  background: linear-gradient(135deg, var(--cream), var(--beige));
+  padding: 80px 0;
+}
+
+.hero-tag {
+  color: var(--brown);
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.hero h1 {
+  font-size: 42px;
+  line-height: 1.3;
+  margin-bottom: 16px;
+}
+
+.hero-desc {
+  color: var(--gray);
+  font-size: 18px;
+  margin-bottom: 28px;
+}
+
+.hero-stats {
+  display: flex;
+  gap: 40px;
+  margin-top: 48px;
+}
+
+.hero-stats strong {
+  display: block;
+  font-size: 28px;
+  color: var(--brown);
+}
+
+.hero-stats span {
+  color: var(--gray);
+  font-size: 14px;
+}
+
+/* ===== 공통 섹션 ===== */
+.section {
+  padding: 72px 0;
+}
+
+.section-light {
+  background: var(--cream);
+}
+
+.section h2 {
+  font-size: 30px;
+  margin-bottom: 8px;
+}
+
+.section-desc {
+  color: var(--gray);
+  margin-bottom: 28px;
+}
+
+/* ===== 검색, 필터 ===== */
+.toolbar {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.toolbar input,
+.toolbar select {
+  padding: 10px 14px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 15px;
+}
+
+.toolbar input {
+  flex: 1; /* 남는 공간을 검색창이 차지 */
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 28px;
+}
+
+.filter {
+  padding: 8px 16px;
+  border: 1px solid var(--beige);
+  border-radius: 20px;
+  background: var(--white);
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.filter.active {
+  background: var(--brown);
+  color: var(--white);
+  border-color: var(--brown);
+}
+
+/* ===== 카페 카드 ===== */
+.cafe-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); /* 화면 폭에 맞춰 칸 수 자동 조절 */
+  gap: 20px;
+}
+
+.cafe-card {
+  border: 1px solid var(--beige);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--white);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.cafe-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* 사진 대신 이모지와 배경색으로 카페 이미지를 표현 */
+.cafe-image {
+  height: 130px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 56px;
+}
+
+.cafe-body {
+  padding: 16px;
+}
+
+.cafe-body h3 {
+  font-size: 18px;
+  margin-bottom: 4px;
+}
+
+.cafe-meta {
+  color: var(--gray);
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.cafe-desc {
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+.badge {
+  display: inline-block;
+  background: var(--beige);
+  color: var(--brown);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 10px;
+  margin-right: 4px;
+}
+
+.badge-closed {
+  background: #eee;
+  color: #999;
+}
+
+.empty {
+  color: var(--gray);
+  padding: 40px 0;
+  text-align: center;
+}
+
+/* ===== 이용 방법 ===== */
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 28px;
+}
+
+.step {
+  background: var(--white);
+  border-radius: 12px;
+  padding: 28px;
+}
+
+.step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--brown);
+  color: var(--white);
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+/* ===== 입점 안내 ===== */
+.partner-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.partner-card {
+  border: 1px solid var(--beige);
+  border-radius: 12px;
+  padding: 24px;
+}
+
+.partner-card h3 {
+  margin-bottom: 8px;
+}
+
+.calculator {
+  margin-top: 32px;
+  background: var(--cream);
+  border-radius: 12px;
+  padding: 24px;
+}
+
+.calculator h3 {
+  margin-bottom: 12px;
+}
+
+.calculator label {
+  display: inline-block;
+  margin-right: 20px;
+  margin-bottom: 12px;
+}
+
+.calculator input {
+  width: 120px;
+  padding: 6px 10px;
+  margin-left: 6px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+}
+
+#calcResult {
+  font-size: 17px;
+}
+
+/* ===== 주문 내역 ===== */
+.order-item {
+  background: var(--white);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 12px;
+}
+
+.order-top {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.order-number {
+  font-weight: 700;
+  color: var(--brown);
+}
+
+/* ===== 팝업 창 (모달) ===== */
+.modal {
+  display: none; /* 평소에는 숨김 */
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 20;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal.open {
+  display: flex; /* open 클래스가 붙으면 보임 */
+}
+
+.modal-box {
+  position: relative;
+  background: var(--white);
+  border-radius: 16px;
+  padding: 32px;
+  width: 100%;
+  max-width: 520px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  border: none;
+  background: none;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.menu-row,
+.cart-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--beige);
+}
+
+.menu-price {
+  color: var(--gray);
+  font-size: 14px;
+}
+
+.qty {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.qty button {
+  width: 28px;
+  height: 28px;
+  border: 1px solid #ddd;
+  border-radius: 50%;
+  background: var(--white);
+  cursor: pointer;
+}
+
+.cart-total {
+  text-align: right;
+  font-size: 18px;
+  font-weight: 700;
+  margin: 16px 0;
+}
+
+.order-form label {
+  display: block;
+  margin-bottom: 12px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.order-form input,
+.order-form select {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 15px;
+}
+
+/* ===== 알림 메시지 ===== */
+.toast {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--text);
+  color: var(--white);
+  padding: 12px 24px;
+  border-radius: 24px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+  z-index: 30;
+}
+
+.toast.show {
+  opacity: 1;
+}
+
+/* ===== 하단 ===== */
+.footer {
+  background: var(--brown-dark);
+  color: var(--beige);
+  padding: 32px 0;
+  font-size: 14px;
+}
+
+.notice {
+  margin-top: 8px;
+  opacity: 0.8;
+}
+
+/* ===== 휴대폰 화면 (폭 768px 이하) ===== */
+@media (max-width: 768px) {
+  .nav {
+    display: none; /* 좁은 화면에서는 메뉴 숨김 */
+  }
+
+  .hero h1 {
+    font-size: 30px;
+  }
+
+  .hero-stats {
+    gap: 20px;
+  }
+
+  .steps,
+  .partner-grid {
+    grid-template-columns: 1fr; /* 한 줄에 하나씩 */
+  }
+
+  .toolbar {
+    flex-direction: column;
+  }
+}

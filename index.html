@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <!-- 휴대폰에서도 화면 폭에 맞게 보이도록 설정 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>캠퍼스픽 | 한남대 카페 예약·픽업</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== 상단 메뉴 ===== -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#" class="logo">☕ 캠퍼스픽</a>
+      <nav class="nav">
+        <a href="#cafes">카페 찾기</a>
+        <a href="#how">이용 방법</a>
+        <a href="#partner">입점 안내</a>
+        <a href="#orders">내 주문</a>
+      </nav>
+      <!-- 장바구니 버튼: 담은 개수가 숫자로 표시됨 -->
+      <button class="cart-button" id="openCart">🛒 <span id="cartCount">0</span></button>
+    </div>
+  </header>
+
+  <!-- ===== 메인 배너 ===== -->
+  <section class="hero">
+    <div class="container">
+      <p class="hero-tag">한남대학교 주변 카페 통합 예약 서비스</p>
+      <h1>줄 서지 말고,<br>수업 끝나자마자 픽업하세요</h1>
+      <p class="hero-desc">오정동 일대 카페 메뉴를 한 곳에서 보고, 미리 주문하고, 원하는 시간에 바로 받아 가세요.</p>
+      <a href="#cafes" class="btn btn-primary">카페 둘러보기</a>
+      <div class="hero-stats">
+        <div><strong id="statCafes">0</strong><span>제휴 카페</span></div>
+        <div><strong>도보 10분</strong><span>정문 기준 최대 거리</span></div>
+        <div><strong>0원</strong><span>이용 수수료 (고객)</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 카페 목록 ===== -->
+  <section class="section" id="cafes">
+    <div class="container">
+      <h2>카페 찾기</h2>
+      <p class="section-desc">카테고리를 고르거나 이름으로 검색해 보세요.</p>
+
+      <!-- 검색창과 정렬 -->
+      <div class="toolbar">
+        <input type="text" id="searchInput" placeholder="카페 이름이나 메뉴 검색 (예: 라떼)">
+        <select id="sortSelect">
+          <option value="distance">가까운 순</option>
+          <option value="rating">평점 높은 순</option>
+          <option value="price">가격 낮은 순</option>
+        </select>
+      </div>
+
+      <!-- 카테고리 버튼: script.js에서 클릭 이벤트를 연결 -->
+      <div class="filters" id="filters">
+        <button class="filter active" data-category="전체">전체</button>
+        <button class="filter" data-category="커피">커피</button>
+        <button class="filter" data-category="베이커리">베이커리</button>
+        <button class="filter" data-category="디저트">디저트</button>
+        <button class="filter" data-category="브런치">브런치</button>
+        <button class="filter" data-category="티">티</button>
+      </div>
+
+      <!-- 카페 카드들이 script.js에서 여기에 채워짐 -->
+      <div class="cafe-grid" id="cafeGrid"></div>
+    </div>
+  </section>
+
+  <!-- ===== 이용 방법 ===== -->
+  <section class="section section-light" id="how">
+    <div class="container">
+      <h2>이용 방법</h2>
+      <div class="steps">
+        <div class="step">
+          <span class="step-num">1</span>
+          <h3>카페 고르기</h3>
+          <p>거리, 평점, 가격을 비교해서 원하는 카페를 골라요.</p>
+        </div>
+        <div class="step">
+          <span class="step-num">2</span>
+          <h3>메뉴 담고 시간 선택</h3>
+          <p>메뉴를 장바구니에 담고 픽업할 시간을 정해요.</p>
+        </div>
+        <div class="step">
+          <span class="step-num">3</span>
+          <h3>매장에서 바로 픽업</h3>
+          <p>주문번호만 말하면 줄 서지 않고 바로 받아 가요.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 입점 안내 (사업 모델) ===== -->
+  <section class="section" id="partner">
+    <div class="container">
+      <h2>사장님, 캠퍼스픽에 입점하세요</h2>
+      <p class="section-desc">점심시간과 수업 사이 쉬는 시간에 몰리는 주문을 미리 받아 회전율을 높여 보세요.</p>
+      <div class="partner-grid">
+        <div class="partner-card">
+          <h3>💰 수익 구조</h3>
+          <p>고객은 무료, 카페는 <strong>주문 금액의 3%</strong> 수수료만 내요. 배달앱보다 낮은 수수료로 학생 손님을 모을 수 있어요.</p>
+        </div>
+        <div class="partner-card">
+          <h3>⏱ 피크 시간 분산</h3>
+          <p>픽업 시간을 미리 받기 때문에 주문이 한꺼번에 몰리지 않고, 재료 준비도 계획적으로 할 수 있어요.</p>
+        </div>
+        <div class="partner-card">
+          <h3>📣 학생 대상 홍보</h3>
+          <p>한남대 학생에게 앱 메인 노출, 시험 기간 이벤트 등 광고 상품도 이용할 수 있어요.</p>
+        </div>
+      </div>
+      <!-- 수수료 계산기: 사장님이 예상 수수료를 직접 계산해 볼 수 있음 -->
+      <div class="calculator">
+        <h3>예상 수수료 계산기</h3>
+        <label>하루 픽업 주문 수 <input type="number" id="calcOrders" value="40" min="0"></label>
+        <label>평균 주문 금액(원) <input type="number" id="calcPrice" value="6000" min="0" step="500"></label>
+        <p id="calcResult"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 내 주문 내역 ===== -->
+  <section class="section section-light" id="orders">
+    <div class="container">
+      <h2>내 주문</h2>
+      <p class="section-desc">이 브라우저에서 주문한 내역이 저장돼요.</p>
+      <div id="orderList"></div>
+    </div>
+  </section>
+
+  <!-- ===== 하단 정보 ===== -->
+  <footer class="footer">
+    <div class="container">
+      <p><strong>캠퍼스픽</strong> · 대전광역시 대덕구 오정동 한남대학교 일대</p>
+      <p class="notice">※ 이 사이트는 비즈니스 프로그래밍 기초 기말 프로젝트용 가상 서비스입니다. 등장하는 카페, 메뉴, 가격, 평점은 모두 가상이며 실제 주문은 이루어지지 않습니다.</p>
+    </div>
+  </footer>
+
+  <!-- ===== 카페 메뉴 창 (처음엔 숨김) ===== -->
+  <div class="modal" id="menuModal">
+    <div class="modal-box">
+      <button class="modal-close" data-close="menuModal">✕</button>
+      <div id="menuContent"></div>
+    </div>
+  </div>
+
+  <!-- ===== 장바구니 / 주문 창 (처음엔 숨김) ===== -->
+  <div class="modal" id="cartModal">
+    <div class="modal-box">
+      <button class="modal-close" data-close="cartModal">✕</button>
+      <h2>장바구니</h2>
+      <div id="cartContent"></div>
+
+      <!-- 픽업 주문 입력 폼 -->
+      <form id="orderForm" class="order-form">
+        <label>주문자 이름 <input type="text" id="orderName" required></label>
+        <label>연락처 <input type="tel" id="orderPhone" placeholder="010-0000-0000" required></label>
+        <label>픽업 시간 <select id="pickupTime" required></select></label>
+        <label>요청사항 <input type="text" id="orderMemo" placeholder="예: 얼음 적게"></label>
+        <button type="submit" class="btn btn-primary btn-full">픽업 주문하기</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 화면 아래에 잠깐 뜨는 알림 메시지 -->
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
