@@ -356,6 +356,103 @@ function storefront(cafe) {
   `, "0 0 400 300", true);
 }
 
+// =====================================================
+// 메인 배너 일러스트: "휴대폰으로 주문 → 시간 맞춰 픽업" 장면
+// =====================================================
+
+// 이미 만든 메뉴 그림(SVG)을 큰 그림 안의 원하는 위치·크기에 넣기
+function placeArt(name, x, y, w, h) {
+  const [, draw] = menuArt[name];
+  return draw().replace("<svg ", `<svg x="${x}" y="${y}" width="${w}" height="${h}" `);
+}
+
+// 그림 속 글자 (글꼴, 크기, 색, 굵기, 정렬)
+function label(x, y, text, size, color, weight = 600, anchor = "start") {
+  return `<text x="${x}" y="${y}" font-size="${size}" font-weight="${weight}" fill="${color}" text-anchor="${anchor}"
+    font-family="Pretendard, 'Malgun Gothic', sans-serif">${text}</text>`;
+}
+
+function heroScene() {
+  const ink = "#1c1917";
+  const accent = "#c8743a";
+  return svg(`
+    <defs>
+      <filter id="heroShadow" x="-20%" y="-20%" width="140%" height="140%">
+        <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#1c1917" flood-opacity="0.15"/>
+      </filter>
+    </defs>
+
+    <!-- 배경 원 -->
+    <circle cx="270" cy="235" r="195" fill="#f4ede4"/>
+    <circle cx="455" cy="95" r="34" fill="#f6d9c0"/>
+    <circle cx="60" cy="355" r="22" fill="#e4eedb"/>
+    ${dots([[110, 70], [470, 330], [40, 250], [430, 420]], "#e3d3c2", 5)}
+
+    <!-- 휴대폰 -->
+    <g filter="url(#heroShadow)">
+      <rect x="160" y="36" width="200" height="380" rx="34" fill="${ink}"/>
+      <rect x="172" y="50" width="176" height="352" rx="24" fill="#ffffff"/>
+    </g>
+    <rect x="232" y="58" width="56" height="10" rx="5" fill="${ink}"/>
+
+    <!-- 휴대폰 화면: 앱 내용 -->
+    ${label(186, 96, "☕ 캠퍼스픽", 14, ink, 800)}
+    <rect x="186" y="108" width="148" height="62" rx="12" fill="#fbeedb"/>
+    ${placeArt("크루아상", 190, 112, 54, 54)}
+    ${label(250, 134, "오정 베이크하우스", 11, ink, 800)}
+    ${label(250, 152, "⭐ 4.7 · 도보 4분", 10, "#78716c", 500)}
+
+    <rect x="186" y="182" width="148" height="44" rx="10" fill="#faf8f5"/>
+    ${placeArt("카페라떼", 190, 184, 40, 40)}
+    ${label(236, 202, "카페라떼", 11, ink, 700)}
+    ${label(236, 217, "3,800원", 10, "#78716c", 500)}
+    <circle cx="318" cy="204" r="9" fill="${ink}"/>${label(318, 208, "+", 13, "#ffffff", 700, "middle")}
+
+    <rect x="186" y="232" width="148" height="44" rx="10" fill="#faf8f5"/>
+    ${placeArt("소금빵", 190, 234, 40, 40)}
+    ${label(236, 252, "소금빵", 11, ink, 700)}
+    ${label(236, 267, "2,800원", 10, "#78716c", 500)}
+    <circle cx="318" cy="254" r="9" fill="${ink}"/>${label(318, 258, "+", 13, "#ffffff", 700, "middle")}
+
+    <rect x="186" y="290" width="148" height="36" rx="18" fill="#fdf1e6"/>
+    ${label(260, 313, "🕐 픽업 12:40 (10분 후)", 11, accent, 700, "middle")}
+    <rect x="186" y="336" width="148" height="40" rx="20" fill="${ink}"/>
+    ${label(260, 361, "픽업 주문하기", 13, "#ffffff", 800, "middle")}
+
+    <!-- 주문 완료 알림 카드 (오른쪽 위) -->
+    <g filter="url(#heroShadow)">
+      <rect x="318" y="70" width="178" height="56" rx="16" fill="#ffffff"/>
+    </g>
+    <circle cx="344" cy="98" r="14" fill="#22a35a"/>
+    <path d="M337 98 l5 5 l9 -10" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    ${label(366, 94, "주문 완료!", 13, ink, 800)}
+    ${label(366, 112, "주문번호 CP0427", 10, "#78716c", 500)}
+
+    <!-- 시계 말풍선 (왼쪽) -->
+    <g filter="url(#heroShadow)">
+      <circle cx="92" cy="168" r="50" fill="#ffffff"/>
+    </g>
+    <circle cx="92" cy="168" r="38" fill="none" stroke="#ece2d7" stroke-width="4"/>
+    <path d="M92 168 L92 142 M92 168 L110 178" stroke="${ink}" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="92" cy="168" r="5" fill="${accent}"/>
+    <g filter="url(#heroShadow)">
+      <rect x="34" y="232" width="118" height="36" rx="18" fill="${accent}"/>
+    </g>
+    ${label(93, 255, "수업 끝! 🏃", 13, "#ffffff", 800, "middle")}
+
+    <!-- 픽업 봉투와 음료 (오른쪽 아래) -->
+    <g filter="url(#heroShadow)">
+      <path d="M380 262 L470 262 L480 410 L370 410 Z" fill="#d9a066"/>
+    </g>
+    <path d="M380 262 L470 262 L466 280 L384 280 Z" fill="#c78a50"/>
+    <path d="M405 270 Q405 236 425 236 Q445 236 445 270" fill="none" stroke="#8a5a30" stroke-width="5"/>
+    <circle cx="448" cy="330" r="24" fill="#ffffff"/>
+    ${label(448, 327, "캠퍼스픽", 9, accent, 800, "middle")}
+    ${label(448, 340, "PICK UP", 8, ink, 700, "middle")}
+    ${placeArt("바닐라라떼", 330, 300, 120, 120)}
+  `, "0 0 520 440");
+}
+
 // 카페 외관 HTML
 function storefrontHtml(cafe, extraClass = "", inside = "") {
   return `<div class="art ${extraClass}">${storefront(cafe)}${inside}</div>`;

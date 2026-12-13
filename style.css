@@ -241,19 +241,13 @@ img {
   font-size: 14px;
 }
 
-/* 오른쪽 그림 모음: 카페 외관 4개를 2x2로 */
-.hero-visual {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
-}
-
-.hero-visual .art {
-  aspect-ratio: 4 / 3;
-}
-
-.hero-visual .art:nth-child(even) {
-  transform: translateY(24px); /* 엇갈리게 배치 */
+/* 오른쪽 일러스트: 주문 → 픽업 장면 */
+.hero-visual svg {
+  display: block;
+  width: 100%;
+  max-width: 560px;
+  height: auto;
+  margin: 0 auto;
 }
 
 .hero-visual .art {
@@ -1094,8 +1088,8 @@ img {
     grid-template-columns: 1fr; /* 글 아래에 그림 */
   }
 
-  .hero-visual .art:nth-child(even) {
-    transform: none;
+  .hero-visual svg {
+    max-width: 440px;
   }
 
   .steps-4 {

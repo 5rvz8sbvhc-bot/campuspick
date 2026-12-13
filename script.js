@@ -517,12 +517,9 @@ document.querySelectorAll(".modal").forEach((modal) => {
   });
 });
 
-// 메인 배너 오른쪽 그림 모음: 평점 높은 카페 4곳
+// 메인 배너 오른쪽: 휴대폰 주문 → 픽업 장면 일러스트
 function renderHeroVisual() {
-  const top4 = [...cafes].sort((a, b) => b.rating - a.rating).slice(0, 4);
-  document.getElementById("heroVisual").innerHTML = top4
-    .map((cafe) => storefrontHtml(cafe))
-    .join("");
+  document.getElementById("heroVisual").innerHTML = heroScene();
 }
 
 // 처음 화면 그리기
