@@ -1193,6 +1193,116 @@ img {
   color: #f6b37a;
 }
 
+/* 관리 화면 고르기 탭 (입점 신청 관리 / 입점 매장 관리) */
+.view-tabs {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  margin-bottom: 28px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+
+.view-tab {
+  border: none;
+  background: none;
+  font: inherit;
+  font-weight: 700;
+  font-size: 15px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  cursor: pointer;
+  color: var(--muted);
+}
+
+.view-tab.active {
+  background: var(--ink);
+  color: #fff;
+}
+
+/* 입점 매장 표 */
+.store-table {
+  min-width: 860px;
+  font-size: 14px;
+}
+
+.store-table th,
+.store-table td {
+  padding: 14px 12px;
+  white-space: nowrap;
+}
+
+.store-name {
+  display: flex; /* 칸(td) 자체가 아니라 안쪽 상자를 가로로 놓아야 표 선이 맞음 */
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+}
+
+.store-name strong {
+  display: block;
+}
+
+.store-emoji {
+  font-size: 24px;
+}
+
+.store-table tfoot th {
+  border-top: 2px solid var(--ink);
+}
+
+/* 거래액 비교 막대 (1등 매장을 100%로) */
+.share-bar {
+  display: block;
+  height: 6px;
+  margin-top: 6px;
+  background: var(--bg);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.share-bar span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+}
+
+.badge.free-badge {
+  margin-top: 4px;
+  background: #e3eefb;
+  color: #2f6db5;
+}
+
+.store-note {
+  margin-top: 16px;
+  line-height: 1.7;
+}
+
+/* 입점 준비 중인 매장 */
+.new-stores-title {
+  font-size: 18px;
+  margin: 28px 0 4px;
+}
+
+.new-stores {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.new-store {
+  background: var(--surface);
+  border: 1px dashed var(--accent);
+  border-radius: 14px;
+  padding: 14px 16px;
+}
+
+.new-store strong {
+  display: block;
+}
+
 /* 하단 정보의 링크: 어두운 배경에서 잘 보이게 */
 .footer a {
   color: #f6b37a;
@@ -1857,6 +1967,16 @@ img {
 
   .top-bar-inner {
     justify-content: center; /* 휴대폰에서는 바로가기 3개를 가운데로 */
+  }
+
+  .view-tabs {
+    display: flex; /* 휴대폰에서는 탭 두 개가 화면 너비를 나눠 가짐 */
+  }
+
+  .view-tab {
+    flex: 1;
+    padding: 10px 8px;
+    font-size: 14px;
   }
 
   .top-bar-links {

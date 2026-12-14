@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>캠퍼스픽 운영팀 | 입점 신청 관리</title>
+  <title>캠퍼스픽 운영팀 | 입점 신청·매장 관리</title>
   <meta name="description" content="캠퍼스픽 운영팀이 카페 입점 신청서를 검토하고 진행 단계를 관리하는 페이지">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
   <!-- 다른 페이지와 같은 디자인 파일을 함께 씀 -->
-  <link rel="stylesheet" href="style.css?v=7">
+  <link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
 
@@ -59,10 +59,18 @@
     </div>
   </section>
 
-  <!-- ===== 2. 입점 신청 관리 화면 (로그인 후에 보임) ===== -->
+  <!-- ===== 로그인 후에 보이는 관리 화면 ===== -->
   <section class="section owner-section" id="dashView" hidden>
     <div class="container">
 
+      <!-- 관리 화면 고르기: 입점 신청 / 입점 매장 -->
+      <div class="view-tabs">
+        <button class="view-tab active" id="tabApply" onclick="showView('apply')">📋 입점 신청 관리</button>
+        <button class="view-tab" id="tabStores" onclick="showView('stores')">🏪 입점 매장 관리</button>
+      </div>
+
+      <!-- ===== 2. 입점 신청 관리 ===== -->
+      <div id="applyView">
       <div class="owner-head">
         <div>
           <p class="eyebrow">PARTNER APPLICATIONS</p>
@@ -85,6 +93,53 @@
 
       <!-- 신청서 목록 -->
       <div id="applicationList"></div>
+      </div>
+
+      <!-- ===== 3. 입점 매장 관리 (admin-stores.js에서 채움) ===== -->
+      <div id="storeView" hidden>
+        <div class="owner-head">
+          <div>
+            <p class="eyebrow">PARTNER STORES</p>
+            <h1>입점 매장 관리</h1>
+            <p class="section-desc" id="storePeriod">매장별 매출과 캠퍼스픽 수수료, 사장님 정산 금액을 한눈에 봐요.</p>
+          </div>
+        </div>
+
+        <!-- 요약 숫자 -->
+        <div class="owner-stats">
+          <div class="stat-card"><span>입점 매장</span><strong id="statStores">0곳</strong></div>
+          <div class="stat-card"><span>이번 달 거래액</span><strong id="statGmv">0원</strong></div>
+          <div class="stat-card highlight"><span>캠퍼스픽 수수료 수입</span><strong id="statFeeIncome">0원</strong></div>
+          <div class="stat-card"><span>정산 완료</span><strong id="statSettled">0 / 0곳</strong></div>
+        </div>
+
+        <!-- 매장별 표 -->
+        <div class="table-wrap">
+          <table class="compare-table store-table">
+            <thead>
+              <tr>
+                <th>매장</th>
+                <th>입점일</th>
+                <th>주문 수</th>
+                <th>거래액</th>
+                <th>수수료 (3%)</th>
+                <th>사장님 정산액</th>
+                <th>정산</th>
+              </tr>
+            </thead>
+            <tbody id="storeRows"></tbody>
+            <tfoot id="storeTotal"></tfoot>
+          </table>
+        </div>
+
+        <!-- 새로 입점 완료된 매장 (입점 신청에서 '입점 완료'로 처리한 곳) -->
+        <div id="newStores"></div>
+
+        <p class="note-small store-note">
+          ※ 매장 실적은 시범 운영을 가정한 <b>가상 데이터</b>에, 이 브라우저에서 실제로 들어온 주문(거절한 주문 제외)을 더한 값이에요.<br>
+          ※ 입점 첫 달은 오픈 이벤트로 수수료를 받지 않아요. 정산은 다음 달 10일에 사장님 계좌로 보낸다고 가정했어요.
+        </p>
+      </div>
     </div>
   </section>
 
@@ -112,7 +167,9 @@
   <div class="toast" id="toast"></div>
 
   <!-- 공통 함수 → 입점 신청 관리 동작 순서로 불러옴 -->
-  <script src="common.js?v=7"></script>
-  <script src="admin.js?v=7"></script>
+  <script src="data.js?v=8"></script>
+  <script src="common.js?v=8"></script>
+  <script src="admin.js?v=8"></script>
+  <script src="admin-stores.js?v=8"></script>
 </body>
 </html>

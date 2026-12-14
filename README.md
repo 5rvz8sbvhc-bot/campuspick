@@ -8,7 +8,7 @@
 - 사장님(입점 안내) 페이지: https://5rvz8sbvhc-bot.github.io/campuspick/partner.html
 - 사장님 주문 관리 페이지: https://5rvz8sbvhc-bot.github.io/campuspick/owner.html (데모 비밀번호 1234)
 - 회사 소개·고객센터: https://5rvz8sbvhc-bot.github.io/campuspick/about.html
-- 운영팀 입점 신청 관리: https://5rvz8sbvhc-bot.github.io/campuspick/admin.html (데모 비밀번호 admin)
+- 운영팀 관리자 (입점 신청·매장 관리): https://5rvz8sbvhc-bot.github.io/campuspick/admin.html (데모 비밀번호 admin)
 - 서비스 기획서: https://5rvz8sbvhc-bot.github.io/campuspick/plan.html
 
 ---
@@ -77,12 +77,14 @@
 - **입점 신청 현황 확인**: 신청번호와 연락처를 넣으면 신청 접수 → 담당자 검토 → 상담·계약 → 입점 완료 단계를 보여 줌
 - 학생·사장님 자주 묻는 질문
 
-### 운영팀 입점 신청 관리 페이지 (`admin.html`)
+### 운영팀 관리자 페이지 (`admin.html`)
 - 운영팀 로그인 (데모 비밀번호 `admin`)
 - 전체 신청·새 신청·검토/상담 중·입점 완료 수 요약, 단계별로 골라 보기
 - **신청서 처리**: 신청 접수 → 담당자 검토 → 상담·계약 → 입점 완료, 반려 (처리한 날짜가 기록됨)
 - **안내 메모**: 담당자가 적은 안내(예: 방문 상담 일정)가 사장님의 신청 현황에 "담당자 안내"로 표시됨
 - 바꾼 단계는 고객센터의 신청 현황 확인에 바로 표시됨
+- **입점 매장 관리** 탭: 매장별 이번 달 주문 수, 거래액, 캠퍼스픽 수수료(3%, 신규 매장은 첫 달 면제), 사장님 정산액과 합계, 정산 처리
+  - 실적은 시범 운영 가상 데이터 + 이 브라우저의 실제 주문(거절 제외)
 
 ## 4. 사용 기술
 
@@ -108,8 +110,9 @@
 ├── owner.js           주문 관리 페이지 동작 (로그인, 주문 상태 처리)
 ├── about.html         회사 소개·고객센터 페이지
 ├── about.js           고객센터 동작 (입점 신청 현황 조회)
-├── admin.html         운영팀 입점 신청 관리 페이지
+├── admin.html         운영팀 관리자 페이지 (입점 신청·매장 관리)
 ├── admin.js           신청 관리 동작 (로그인, 단계 처리, 안내 메모)
+├── admin-stores.js    입점 매장 관리 동작 (매출·수수료·정산 계산)
 ├── data.js            카페 10곳과 메뉴 데이터
 ├── plan.html          서비스 기획서 (문서 페이지)
 ├── common.js          여러 페이지가 함께 쓰는 함수 (금액 표시, 알림, 확인 창, 주문·입점 신청 저장)
