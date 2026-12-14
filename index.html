@@ -8,7 +8,7 @@
   <meta name="description" content="한남대학교 주변 카페 메뉴를 한 곳에서 보고 미리 주문한 뒤 원하는 시간에 픽업하는 서비스">
   <!-- 깔끔한 한글 글꼴(Pretendard)을 인터넷에서 불러옴 -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 
@@ -143,7 +143,7 @@
   <!-- ===== 하단 정보 ===== -->
   <footer class="footer">
     <div class="container">
-      <p><strong>캠퍼스픽</strong> · 대전광역시 대덕구 오정동 한남대학교 일대 · <a href="plan.html">서비스 기획서</a></p>
+      <p><strong>캠퍼스픽</strong> · 대전광역시 대덕구 오정동 한남대학교 일대 · <a href="plan.html">서비스 기획서</a> · <a href="owner.html">사장님 주문 관리</a></p>
       <p class="notice">※ 이 사이트는 비즈니스 프로그래밍 기초 기말 프로젝트용 가상 서비스입니다. 등장하는 카페, 메뉴, 가격, 평점은 모두 가상이며 실제 주문은 이루어지지 않습니다.</p>
     </div>
   </footer>
@@ -191,9 +191,11 @@
   <!-- 화면 아래에 잠깐 뜨는 알림 메시지 -->
   <div class="toast" id="toast"></div>
 
-  <!-- 공통 함수 → 일러스트 → 화면 동작 순서로 불러옴 -->
-  <script src="common.js"></script>
-  <script src="illustrations.js"></script>
-  <script src="script.js"></script>
+  <!-- 카페 데이터 → 공통 함수 → 일러스트 → 화면 동작 순서로 불러옴
+       ?v=2 : 파일을 고친 뒤 숫자를 올리면, 브라우저가 예전 파일 대신 새 파일을 받아 옴 -->
+  <script src="data.js?v=2"></script>
+  <script src="common.js?v=2"></script>
+  <script src="illustrations.js?v=2"></script>
+  <script src="script.js?v=2"></script>
 </body>
 </html>

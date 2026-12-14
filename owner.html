@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>캠퍼스픽 사장님 | 주문 관리</title>
+  <meta name="description" content="캠퍼스픽 입점 카페 사장님이 들어온 픽업 주문을 접수하고 관리하는 페이지">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <!-- 고객 페이지와 같은 디자인 파일을 함께 씀 -->
+  <link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+
+  <!-- ===== 상단 메뉴 ===== -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="owner.html" class="logo">☕ 캠퍼스픽 <span class="logo-tag">사장님</span></a>
+      <div class="header-actions">
+        <!-- 로그아웃 버튼: 로그인한 뒤에만 보임 -->
+        <button class="header-link header-button" id="logoutBtn" hidden>로그아웃</button>
+        <a href="partner.html" class="header-link">← <span class="hide-mobile">입점 안내로 </span>나가기</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== 1. 로그인 화면 ===== -->
+  <section class="section owner-section" id="loginView">
+    <div class="container">
+      <div class="login-box">
+        <p class="eyebrow">PARTNER LOGIN</p>
+        <h1>사장님 로그인</h1>
+        <p class="section-desc">입점한 카페로 로그인해서 들어온 픽업 주문을 관리하세요.</p>
+
+        <!-- 로그인 폼: owner.js에서 처리 -->
+        <form id="loginForm" class="order-form">
+          <label>카페 선택 <select id="loginCafe"></select></label>
+          <label>비밀번호 <input type="password" id="loginPassword" placeholder="비밀번호 4자리" required></label>
+          <p class="login-error" id="loginError"></p>
+          <button type="submit" class="btn btn-primary btn-full">로그인</button>
+        </form>
+
+        <div class="demo-note">
+          <strong>🔑 데모 계정</strong>
+          <p>아무 카페나 고르고 비밀번호 <b>1234</b>를 입력하세요.</p>
+          <p class="note-small">과제용 가상 로그인이라 실제 보안 기능은 없어요. 고객 페이지에서 주문한 뒤 같은 브라우저에서 로그인하면 그 주문이 보여요.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 2. 주문 관리 화면 (로그인 후에 보임) ===== -->
+  <section class="section owner-section" id="dashView" hidden>
+    <div class="container">
+
+      <!-- 가게 이름과 오늘 날짜 -->
+      <div class="owner-head">
+        <div>
+          <p class="eyebrow">ORDER MANAGER</p>
+          <h1 id="dashCafeName"></h1>
+          <p class="section-desc" id="dashToday"></p>
+        </div>
+        <a href="index.html" target="_blank" class="btn btn-ghost btn-small">고객 페이지 열기 ↗</a>
+      </div>
+
+      <!-- 오늘 요약 숫자 -->
+      <div class="owner-stats">
+        <div class="stat-card"><span>오늘 주문</span><strong id="statOrders">0건</strong></div>
+        <div class="stat-card"><span>오늘 픽업 매출</span><strong id="statSales">0원</strong></div>
+        <div class="stat-card highlight"><span>처리할 주문</span><strong id="statTodo">0건</strong></div>
+        <div class="stat-card"><span>캠퍼스픽 수수료 (3%)</span><strong id="statFee">0원</strong></div>
+      </div>
+
+      <!-- 상태별로 골라 보기 (owner.js에서 버튼을 만듦) -->
+      <div class="filters" id="statusTabs"></div>
+
+      <!-- 주문 목록 -->
+      <div id="ownerOrders"></div>
+    </div>
+  </section>
+
+  <!-- ===== 하단 정보 ===== -->
+  <footer class="footer">
+    <div class="container">
+      <p><strong>캠퍼스픽 사장님</strong> · 대전광역시 대덕구 오정동 한남대학교 일대</p>
+      <p class="notice">※ 이 사이트는 비즈니스 프로그래밍 기초 기말 프로젝트용 가상 서비스입니다. 로그인과 주문은 실제로 처리되지 않으며, 주문 내용은 사용하는 브라우저에만 저장됩니다.</p>
+    </div>
+  </footer>
+
+  <!-- ===== 확인 창 (주문 거절할 때 한 번 더 물어봄) ===== -->
+  <div class="modal modal-top" id="confirmModal">
+    <div class="modal-box alert-box">
+      <div class="alert-icon" id="confirmIcon"></div>
+      <h2 id="confirmTitle"></h2>
+      <p id="confirmMessage"></p>
+      <div class="alert-buttons">
+        <button class="btn btn-ghost" onclick="answerConfirm(false)">취소</button>
+        <button class="btn btn-primary" id="confirmOk" onclick="answerConfirm(true)"></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <!-- 카페 데이터 → 공통 함수 → 주문 관리 동작 순서로 불러옴 -->
+  <script src="data.js?v=2"></script>
+  <script src="common.js?v=2"></script>
+  <script src="owner.js?v=2"></script>
+</body>
+</html>

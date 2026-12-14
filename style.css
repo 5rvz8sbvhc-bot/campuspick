@@ -499,6 +499,28 @@ img {
   color: #999;
 }
 
+/* 주문 진행 상태 배지 (고객 페이지 내 주문, 사장님 주문 관리에서 같이 씀) */
+.badge.status-new {
+  background: var(--soft);
+  color: var(--accent-dark);
+}
+.badge.status-accepted {
+  background: #e3eefb;
+  color: #2f6db5;
+}
+.badge.status-ready {
+  background: #e3f4e4;
+  color: #2e7d32;
+}
+.badge.status-done {
+  background: #f1f1f1;
+  color: #888;
+}
+.badge.status-rejected {
+  background: #f8e3e3;
+  color: #b23b3b;
+}
+
 .empty {
   color: var(--muted);
   padding: 48px 0;
@@ -1040,6 +1062,222 @@ img {
 /* =====================================================
    알림 메시지
    ===================================================== */
+/* =====================================================
+   사장님 주문 관리 페이지 (owner.html)
+   ===================================================== */
+[hidden] {
+  display: none !important; /* hidden 속성이 붙은 요소는 항상 숨김 */
+}
+
+/* 헤더의 로그아웃 버튼을 링크와 같은 모양으로 */
+.header-button {
+  border: none;
+  font: inherit;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.owner-section {
+  min-height: 70vh;
+}
+
+/* 입점 안내 페이지의 "사장님 로그인" 안내 문장 */
+.owner-login-cta {
+  text-align: center;
+  margin-top: 28px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.owner-login-cta a {
+  color: var(--accent-dark);
+  font-weight: 700;
+}
+
+/* 로그인 상자 */
+.login-box {
+  max-width: 440px;
+  margin: 0 auto;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: 36px 32px;
+  box-shadow: var(--shadow);
+}
+
+.login-box h1,
+.owner-head h1 {
+  font-size: 30px;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+
+.login-box .order-form {
+  margin-top: 24px;
+}
+
+.login-error {
+  color: #b23b3b;
+  font-size: 14px;
+  font-weight: 600;
+  min-height: 20px;
+  margin-bottom: 8px;
+}
+
+.demo-note {
+  margin-top: 20px;
+  background: var(--soft);
+  border-radius: 14px;
+  padding: 16px 18px;
+  font-size: 14px;
+}
+
+.demo-note p {
+  margin-top: 4px;
+}
+
+.note-small {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* 가게 이름 + 고객 페이지 열기 버튼 */
+.owner-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+/* 오늘 요약 숫자 4칸 */
+.owner-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 18px 20px;
+}
+
+.stat-card span {
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.stat-card strong {
+  display: block;
+  font-size: 24px;
+  font-weight: 800;
+  margin-top: 4px;
+}
+
+.stat-card.highlight {
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+.stat-card.highlight span {
+  color: #cfc8c2;
+}
+
+.stat-card.highlight strong {
+  color: #fff;
+}
+
+/* 주문 카드: 왼쪽 굵은 선 색으로 상태 구분 */
+.owner-order {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 6px solid var(--line);
+  border-radius: 18px;
+  padding: 20px 22px;
+  margin-bottom: 14px;
+}
+
+.owner-order.status-new { border-left-color: var(--accent); }
+.owner-order.status-accepted { border-left-color: #2f6db5; }
+.owner-order.status-ready { border-left-color: #2e7d32; }
+.owner-order.status-done,
+.owner-order.status-rejected { opacity: 0.65; }
+
+.owner-order-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+
+.pickup-time {
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.remain {
+  margin-left: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent-dark);
+}
+
+.owner-items {
+  list-style: none;
+  margin: 12px 0;
+  padding: 12px 16px;
+  background: var(--bg);
+  border-radius: 12px;
+}
+
+.owner-items li {
+  padding: 3px 0;
+}
+
+.owner-memo {
+  background: #fff7e0;
+  border-radius: 10px;
+  padding: 8px 12px;
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+.owner-order-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.owner-order-bottom strong {
+  font-size: 18px;
+}
+
+.owner-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.owner-empty {
+  text-align: center;
+  background: var(--surface);
+  border: 1px dashed var(--line);
+  border-radius: 18px;
+  padding: 48px 20px;
+}
+
+.owner-empty .btn {
+  margin-top: 16px;
+}
+
 /* 다른 카페 메뉴를 담을 때 뜨는 알림 창: 메뉴 창 위에 보이도록 더 앞에 둠 */
 .modal-top {
   z-index: 25;
@@ -1210,5 +1448,21 @@ img {
 
   .menu-inner {
     padding: 20px;
+  }
+
+  .owner-stats {
+    grid-template-columns: 1fr 1fr; /* 요약 숫자 2개씩 */
+  }
+
+  .stat-card strong {
+    font-size: 20px;
+  }
+
+  .login-box {
+    padding: 28px 22px;
+  }
+
+  .header-button {
+    font-size: 13px;
   }
 }

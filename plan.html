@@ -482,6 +482,8 @@
               <td>카페 10곳 목록, 카테고리 필터, 이름·메뉴 검색, 거리·평점·가격 정렬, 영업 중 표시, 메뉴 보기(카페당 7~12개), 장바구니, 10분 단위 픽업 시간 예약, 주문 내역과 주문 취소</td></tr>
             <tr><td>사장님 페이지<br><span class="note">partner.html</span></td>
               <td>입점 혜택 소개, 수수료 비교표, 예상 수익 계산기, 입점 절차 안내, 입점 신청 폼</td></tr>
+            <tr><td>사장님 주문 관리<br><span class="note">owner.html</span></td>
+              <td>사장님 로그인(데모), 오늘 주문 수·매출·처리할 주문·수수료 요약, 상태별 주문 보기, 주문 접수 → 준비 완료 → 픽업 완료 처리와 주문 거절. 처리한 상태는 고객의 '내 주문'에 바로 표시됨</td></tr>
             <tr><td>기획서<br><span class="note">plan.html</span></td>
               <td>지금 보고 있는 서비스 기획서</td></tr>
           </tbody>
@@ -501,9 +503,9 @@
     <section id="s10">
       <h2 class="chapter"><span>10</span>추진 일정</h2>
       <div class="grid grid-4">
-        <div class="card"><h4>1단계 · 시제품</h4><p>웹으로 서비스 화면과 주문 흐름 구현 <strong>(현재 단계)</strong></p></div>
+        <div class="card"><h4>1단계 · 시제품</h4><p>웹으로 고객 주문 화면과 사장님 주문 관리 화면 구현 <strong>(현재 단계)</strong></p></div>
         <div class="card"><h4>2단계 · 시범 운영</h4><p>정문 앞 카페 3~5곳과 한 학기 시범 운영, 이용자 반응 조사</p></div>
-        <div class="card"><h4>3단계 · 정식 출시</h4><p>실제 결제, 사장님 주문 관리 화면, 주문 알림 기능 추가</p></div>
+        <div class="card"><h4>3단계 · 정식 출시</h4><p>실제 결제, 서버 저장, 사장님별 계정, 휴대폰 주문 알림 추가</p></div>
         <div class="card"><h4>4단계 · 확장</h4><p>스탬프 적립 도입, 대전 지역 다른 대학가로 확장</p></div>
       </div>
     </section>
@@ -520,8 +522,8 @@
       <h3>현재 구현의 한계와 보완 계획</h3>
       <ul>
         <li>실제 결제와 주문 접수는 되지 않음 → 3단계에서 결제 서비스 연동</li>
-        <li>주문 내역이 사용하는 브라우저에만 저장됨 → 서버와 데이터베이스 도입</li>
-        <li>사장님이 주문을 받는 화면이 없음 → 사장님용 주문 관리 화면 개발</li>
+        <li>주문 내역이 사용하는 브라우저에만 저장되어, 고객과 사장님이 같은 브라우저에서만 주문을 주고받을 수 있음 → 서버와 데이터베이스 도입</li>
+        <li>사장님 로그인이 데모용(공용 비밀번호)임 → 사장님별 계정과 안전한 로그인 도입</li>
         <li>카페와 메뉴, 수치는 모두 가상 → 시범 운영으로 실제 데이터 확보</li>
       </ul>
     </section>
@@ -531,7 +533,8 @@
       <h2 class="chapter"><span>12</span>관련 링크</h2>
       <div class="links">
         <a href="index.html">웹앱 시연 (고객 페이지)</a>
-        <a href="partner.html" class="light">사장님 페이지</a>
+        <a href="partner.html" class="light">사장님 입점 안내</a>
+        <a href="owner.html" class="light">사장님 주문 관리</a>
         <a href="https://github.com/5rvz8sbvhc-bot/campuspick" class="light">GitHub 저장소</a>
       </div>
       <p class="note" style="margin-top:16px">※ 이 기획서와 웹 페이지는 비즈니스 프로그래밍 기초 기말 프로젝트용 가상 서비스입니다. 카페 이름, 메뉴, 가격, 시장 규모와 수수료 비교 수치는 설명을 위한 가정입니다.</p>

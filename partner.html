@@ -7,7 +7,7 @@
   <meta name="description" content="수수료 3%로 한남대 학생 손님을 만나는 캠퍼스픽 카페 입점 안내">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
   <!-- 고객 페이지와 같은 디자인 파일을 함께 씀 -->
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 
@@ -22,6 +22,7 @@
         <a href="#apply">입점 신청</a>
       </nav>
       <div class="header-actions">
+        <a href="owner.html" class="header-link">🔑 <span class="hide-mobile">사장님 </span>로그인</a>
         <a href="index.html" class="header-link">← <span class="hide-mobile">고객 페이지로 </span>나가기</a>
       </div>
     </div>
@@ -174,6 +175,8 @@
         <div class="step"><span class="step-num">3</span><h3>메뉴 등록</h3><p>메뉴, 가격, 영업시간을 등록해요.</p></div>
         <div class="step"><span class="step-num">4</span><h3>주문 시작</h3><p>학생들에게 가게가 노출되고 주문을 받아요.</p></div>
       </div>
+      <!-- 이미 입점한 사장님은 바로 주문 관리 화면으로 -->
+      <p class="owner-login-cta">이미 입점하셨나요? <a href="owner.html">사장님 로그인하고 주문 관리하기 →</a></p>
     </div>
   </section>
 
@@ -228,7 +231,7 @@
   <div class="toast" id="toast"></div>
 
   <!-- 공통 함수를 먼저 불러온 뒤 사장님 페이지 동작 코드를 불러옴 -->
-  <script src="common.js"></script>
-  <script src="partner.js"></script>
+  <script src="common.js?v=2"></script>
+  <script src="partner.js?v=2"></script>
 </body>
 </html>
