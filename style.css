@@ -1082,6 +1082,250 @@ img {
   min-height: 70vh;
 }
 
+/* 하단 정보의 링크: 어두운 배경에서 잘 보이게 */
+.footer a {
+  color: #f6b37a;
+  font-weight: 600;
+}
+
+/* =====================================================
+   고객센터 페이지 (about.html)
+   ===================================================== */
+.info-table-wrap {
+  margin-top: 32px;
+}
+
+.info-table th {
+  width: 160px;
+  text-align: left;
+}
+
+/* 문의 연락처 4칸 */
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.contact-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 24px 22px;
+}
+
+.contact-icon {
+  font-size: 30px;
+}
+
+.contact-card h3 {
+  font-size: 18px;
+  margin: 10px 0 4px;
+}
+
+.contact-card p {
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+.contact-card strong {
+  font-size: 15px;
+  word-break: break-all; /* 긴 이메일 주소가 칸 밖으로 나가지 않게 */
+}
+
+.contact-note {
+  margin-top: 16px;
+}
+
+/* 신청 현황 확인 */
+.status-box {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.status-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 12px;
+  align-items: end;
+}
+
+.status-form label {
+  margin-bottom: 0;
+}
+
+.status-result {
+  margin-top: 20px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 26px 28px;
+}
+
+.status-result h3 {
+  font-size: 22px;
+  margin-top: 8px;
+}
+
+/* 진행 단계 (세로 타임라인) */
+.timeline {
+  list-style: none;
+  padding: 0;
+  margin: 22px 0;
+}
+
+.timeline-step {
+  display: flex;
+  gap: 14px;
+  padding-bottom: 18px;
+  position: relative;
+  color: var(--muted);
+}
+
+/* 단계 사이를 잇는 세로선 */
+.timeline-step:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: 15px;
+  top: 32px;
+  bottom: 0;
+  width: 2px;
+  background: var(--line);
+}
+
+.timeline-dot {
+  flex: 0 0 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 2px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 14px;
+}
+
+.timeline-step p {
+  font-size: 14px;
+}
+
+.timeline-step.done .timeline-dot {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+
+.timeline-step.now {
+  color: var(--ink);
+}
+
+.timeline-step.now .timeline-dot {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  box-shadow: 0 0 0 5px var(--soft);
+}
+
+.status-next {
+  background: var(--bg);
+  border-radius: 12px;
+  padding: 14px 16px;
+  font-size: 14px;
+}
+
+.status-next a,
+.apply-help a,
+.faq a,
+.my-apps-empty a {
+  color: var(--accent-dark);
+  font-weight: 700;
+}
+
+/* 이 브라우저에서 낸 신청 목록 */
+.my-apps-title {
+  margin-top: 28px;
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.my-app {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  padding: 12px 16px;
+  margin-bottom: 8px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: left;
+}
+
+.my-app:hover {
+  border-color: var(--ink);
+}
+
+.my-apps-empty {
+  margin-top: 24px;
+  text-align: center;
+}
+
+/* 자주 묻는 질문: 질문을 누르면 답이 펼쳐짐 */
+.faq-group {
+  font-size: 18px;
+  margin: 28px 0 12px;
+}
+
+.faq {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  margin-bottom: 10px;
+  padding: 0 20px;
+}
+
+.faq summary {
+  padding: 16px 0;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.faq p {
+  padding-bottom: 16px;
+  color: var(--muted);
+}
+
+/* 입점 신청 완료 창의 신청번호 상자 */
+.apply-number {
+  margin: 16px 0;
+  background: var(--bg);
+  border-radius: 14px;
+  padding: 14px;
+}
+
+.apply-number span {
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.apply-number strong {
+  font-size: 24px;
+  letter-spacing: 0.05em;
+}
+
+.apply-help {
+  margin-top: 18px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
 /* 입점 안내 페이지의 "사장님 로그인" 안내 문장 */
 .owner-login-cta {
   text-align: center;
@@ -1317,6 +1561,9 @@ img {
 
 .alert-buttons .btn {
   flex: 1;
+  white-space: nowrap; /* 버튼 글자가 두 줄로 나뉘지 않게 */
+  padding-left: 12px;
+  padding-right: 12px;
 }
 
 .toast {
@@ -1364,6 +1611,10 @@ img {
    태블릿, 휴대폰 화면
    ===================================================== */
 @media (max-width: 900px) {
+  .contact-grid {
+    grid-template-columns: 1fr 1fr; /* 태블릿에서는 연락처 2개씩 */
+  }
+
   .hero-inner {
     grid-template-columns: 1fr; /* 글 아래에 그림 */
   }
@@ -1452,6 +1703,18 @@ img {
 
   .owner-stats {
     grid-template-columns: 1fr 1fr; /* 요약 숫자 2개씩 */
+  }
+
+  .contact-grid {
+    grid-template-columns: 1fr; /* 연락처 한 줄에 하나씩 (이메일 주소가 잘리지 않게) */
+  }
+
+  .status-form {
+    grid-template-columns: 1fr; /* 신청 현황 입력칸을 한 줄에 하나씩 */
+  }
+
+  .info-table th {
+    width: 110px;
   }
 
   .stat-card strong {

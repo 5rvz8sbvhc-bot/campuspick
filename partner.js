@@ -4,9 +4,8 @@
 
 const COMMISSION_RATE = 0.03;     // 캠퍼스픽 수수료 3%
 const DELIVERY_APP_RATE = 0.10;   // 비교용 배달앱 수수료 10% (가정)
-const APPLY_KEY = "campuspick_applications"; // 신청서를 저장할 이름
 
-// won(), showToast()는 common.js에 있음
+// won(), showToast(), loadApplications(), saveApplications()는 common.js에 있음
 
 // ---------- 1. 예상 수익 계산기 ----------
 function updateCalculator() {
@@ -28,21 +27,29 @@ function submitApplication(event) {
   event.preventDefault(); // 페이지 새로고침 막기
 
   const application = {
+    number: "AP" + String(Date.now()).slice(-6), // 신청번호 (예: AP482913)
     shop: document.getElementById("applyShop").value,
     category: document.getElementById("applyCategory").value,
     owner: document.getElementById("applyOwner").value,
     phone: document.getElementById("applyPhone").value,
     address: document.getElementById("applyAddress").value,
     date: new Date().toISOString(),
+    status: "received", // 처음 단계: 신청 접수 (실제 서비스라면 담당자가 다음 단계로 바꿈)
   };
 
   // 브라우저 저장소에 신청서 목록으로 저장 (실제 서비스라면 서버로 보냄)
-  const list = JSON.parse(localStorage.getItem(APPLY_KEY) || "[]");
+  const list = loadApplications();
   list.push(application);
-  localStorage.setItem(APPLY_KEY, JSON.stringify(list));
+  saveApplications(list);
 
   document.getElementById("applyForm").reset();
-  showToast(`${application.shop} 입점 신청이 접수됐어요. 2일 안에 연락드릴게요!`);
+
+  // 신청 완료 창: 신청번호와 연락 예정일, 신청 현황 페이지로 가는 버튼
+  document.getElementById("doneShop").textContent = application.shop;
+  document.getElementById("doneNumber").textContent = application.number;
+  document.getElementById("doneDue").textContent = contactDueText(application);
+  document.getElementById("doneStatusLink").href = `about.html?app=${application.number}#status`;
+  openModal("applyDoneModal");
 }
 
 // ---------- 3. 이벤트 연결, 처음 계산 ----------
@@ -50,5 +57,11 @@ function submitApplication(event) {
   document.getElementById(id).addEventListener("input", updateCalculator);
 });
 document.getElementById("applyForm").addEventListener("submit", submitApplication);
+
+// 신청 완료 창: 닫기 버튼과 바깥 어두운 부분을 누르면 닫기
+document.getElementById("doneClose").addEventListener("click", () => closeModal("applyDoneModal"));
+document.getElementById("applyDoneModal").addEventListener("click", (event) => {
+  if (event.target.id === "applyDoneModal") closeModal("applyDoneModal");
+});
 
 updateCalculator();

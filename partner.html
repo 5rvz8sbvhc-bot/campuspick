@@ -7,7 +7,7 @@
   <meta name="description" content="수수료 3%로 한남대 학생 손님을 만나는 캠퍼스픽 카페 입점 안내">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
   <!-- 고객 페이지와 같은 디자인 파일을 함께 씀 -->
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 
@@ -193,6 +193,8 @@
             <li>✔ 언제든 해지 가능</li>
             <li>✔ 첫 달 수수료 면제 (오픈 이벤트)</li>
           </ul>
+          <p class="apply-help">궁금한 점은 <a href="about.html#contact">캠퍼스픽 고객센터</a>로 문의하세요.<br>
+            이미 신청하셨다면 <a href="about.html#status">신청 현황 확인 →</a></p>
         </div>
         <!-- 입점 신청 폼: partner.js에서 제출을 처리 -->
         <form id="applyForm" class="order-form apply-form">
@@ -223,15 +225,34 @@
   <!-- ===== 하단 정보 ===== -->
   <footer class="footer">
     <div class="container">
-      <p><strong>캠퍼스픽 파트너</strong> · 대전광역시 대덕구 오정동 한남대학교 일대</p>
+      <p><strong>캠퍼스픽 파트너</strong> · 대전광역시 대덕구 오정동 한남대학교 일대 · <a href="about.html">회사 소개·고객센터</a></p>
       <p class="notice">※ 이 사이트는 비즈니스 프로그래밍 기초 기말 프로젝트용 가상 서비스입니다. 수수료와 비교 수치는 설명을 위한 가정이며, 실제 신청은 접수되지 않습니다.</p>
     </div>
   </footer>
 
+  <!-- ===== 입점 신청 완료 창 (처음엔 숨김, partner.js에서 내용을 채워 띄움) ===== -->
+  <div class="modal modal-top" id="applyDoneModal">
+    <div class="modal-box alert-box">
+      <div class="alert-icon">✅</div>
+      <h2>입점 신청이 접수됐어요</h2>
+      <p><strong id="doneShop"></strong> 사장님, 신청해 주셔서 감사해요.</p>
+      <div class="apply-number">
+        <span>신청번호</span>
+        <strong id="doneNumber"></strong>
+      </div>
+      <p>담당자가 <strong id="doneDue"></strong>까지 남겨 주신 연락처로 연락드려요.<br>
+        신청번호로 고객센터에서 진행 상황을 확인할 수 있어요.</p>
+      <div class="alert-buttons">
+        <button class="btn btn-ghost" id="doneClose">닫기</button>
+        <a class="btn btn-primary" id="doneStatusLink" href="about.html#status">신청 현황 보기</a>
+      </div>
+    </div>
+  </div>
+
   <div class="toast" id="toast"></div>
 
   <!-- 공통 함수를 먼저 불러온 뒤 사장님 페이지 동작 코드를 불러옴 -->
-  <script src="common.js?v=2"></script>
-  <script src="partner.js?v=2"></script>
+  <script src="common.js?v=3"></script>
+  <script src="partner.js?v=3"></script>
 </body>
 </html>

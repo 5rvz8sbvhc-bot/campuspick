@@ -1,5 +1,5 @@
 // =====================================================
-// 여러 페이지(고객, 입점 안내, 사장님 주문 관리)가 함께 쓰는 함수
+// 여러 페이지(고객, 입점 안내, 사장님 주문 관리, 고객센터)가 함께 쓰는 함수
 // 같은 코드를 두 번 쓰지 않도록 이 파일 하나에 모아 둔다.
 // =====================================================
 
@@ -106,4 +106,33 @@ function pickupText(order) {
 function statusBadge(order) {
   const status = ORDER_STATUS[orderStatus(order)];
   return `<span class="badge ${status.className}">${status.label}</span>`;
+}
+
+// =====================================================
+// 입점 신청서 저장 (브라우저 저장소 localStorage)
+//   입점 안내 페이지에서 저장하고, 고객센터 페이지에서 신청 현황을 확인한다.
+// =====================================================
+const APPLY_KEY = "campuspick_applications";
+
+function loadApplications() {
+  return JSON.parse(localStorage.getItem(APPLY_KEY) || "[]");
+}
+
+function saveApplications(list) {
+  localStorage.setItem(APPLY_KEY, JSON.stringify(list));
+}
+
+// 입점 진행 단계 (순서대로)
+const APPLY_STEPS = [
+  { key: "received", label: "신청 접수", desc: "신청서가 접수됐어요." },
+  { key: "reviewing", label: "담당자 검토", desc: "가게 위치와 메뉴를 확인해요." },
+  { key: "consulting", label: "상담·계약", desc: "담당자가 연락드려 조건을 안내해요." },
+  { key: "approved", label: "입점 완료", desc: "메뉴를 등록하고 주문을 받기 시작해요." },
+];
+
+// 담당자 연락 예정일: 신청일로부터 2일 뒤 (예: "12월 16일")
+function contactDueText(application) {
+  const due = new Date(application.date);
+  due.setDate(due.getDate() + 2);
+  return `${due.getMonth() + 1}월 ${due.getDate()}일`;
 }
