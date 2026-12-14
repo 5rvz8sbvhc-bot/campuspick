@@ -81,6 +81,15 @@ function showResult(application) {
       궁금한 점은 <a href="#contact">입점 문의</a>로 연락 주세요.`;
   }
 
+  // 운영팀 담당자가 남긴 안내 메모 (관리자 페이지에서 저장한 것)
+  const memoHtml = application.memo
+    ? `<div class="status-memo">
+        <strong>💬 담당자 안내</strong>
+        ${application.memoAt ? `<span class="cafe-meta">${dateTimeText(application.memoAt)}</span>` : ""}
+        <p>${escapeHtml(application.memo)}</p>
+      </div>`
+    : "";
+
   document.getElementById("statusResult").innerHTML = `
     <div class="status-result${rejected ? " is-rejected" : ""}">
       <div class="status-result-head">
@@ -91,6 +100,7 @@ function showResult(application) {
             ${date.getMonth() + 1}월 ${date.getDate()}일 신청</p>
         </div>
       </div>
+      ${memoHtml}
       <ol class="timeline">${steps}</ol>
       <p class="status-next">${next}</p>
     </div>`;

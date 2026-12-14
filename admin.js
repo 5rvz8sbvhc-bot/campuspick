@@ -139,10 +139,12 @@ function applicationCardHtml(app) {
         <dt>가게 위치</dt><dd>${escapeHtml(app.address || "적지 않음")}</dd>
       </dl>
 
-      <!-- 담당자 메모: 상담 내용 등을 적어 둠 (운영팀만 봄) -->
+      <!-- 담당자 안내 메모: 저장하면 사장님(신청자)이 고객센터 신청 현황에서 볼 수 있음 -->
+      <label class="apply-memo-label" for="memo-${app.number}">💬 사장님께 보이는 안내 메모
+        ${app.memoAt ? `<span>· ${dateTimeText(app.memoAt)} 저장</span>` : ""}</label>
       <div class="apply-memo">
-        <input type="text" id="memo-${app.number}" value="${escapeHtml(app.memo || "").replace(/"/g, "&quot;")}" placeholder="담당자 메모 (예: 12/16 오후 2시 방문 상담)">
-        <button class="btn btn-ghost btn-small" onclick="saveMemo('${app.number}')">메모 저장</button>
+        <input type="text" id="memo-${app.number}" value="${escapeHtml(app.memo || "").replace(/"/g, "&quot;")}" placeholder="예: 12월 16일 오후 2시에 가게로 방문 상담드릴게요">
+        <button class="btn btn-ghost btn-small" onclick="saveMemo('${app.number}')">안내 저장</button>
       </div>
 
       <ul class="apply-history">${history}</ul>
@@ -195,8 +197,9 @@ function rejectApplication(number) {
 
 function saveMemo(number) {
   const memo = document.getElementById(`memo-${number}`).value.trim();
-  updateApplication(number, (app) => ({ ...app, memo: memo }));
-  showToast("메모를 저장했어요");
+  // 저장한 시간도 함께 남김 (신청 현황에 "언제 남긴 안내인지" 표시)
+  updateApplication(number, (app) => ({ ...app, memo: memo, memoAt: new Date().toISOString() }));
+  showToast(memo ? "안내를 저장했어요. 사장님 신청 현황에 바로 보여요." : "안내 메모를 지웠어요");
 }
 
 // =====================================================

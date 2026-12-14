@@ -1120,6 +1120,19 @@ img {
   font-weight: 600;
 }
 
+/* 안내 메모 이름표: 사장님에게 보이는 메모임을 알려 줌 */
+.apply-memo-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.apply-memo-label span {
+  font-weight: 500;
+  color: var(--muted);
+}
+
 .apply-memo {
   display: flex;
   gap: 8px;
@@ -1324,6 +1337,25 @@ img {
   border-color: var(--accent);
   color: #fff;
   box-shadow: 0 0 0 5px var(--soft);
+}
+
+/* 신청 현황에 보이는 담당자 안내 메모 */
+.status-memo {
+  margin-top: 18px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: #eef4fb;
+  border-left: 4px solid #2f6db5;
+}
+
+.status-memo .cafe-meta {
+  margin-left: 6px;
+}
+
+.status-memo p {
+  margin-top: 6px;
+  white-space: pre-wrap;
+  word-break: break-word;
 }
 
 /* 단계 옆에 작게 붙는 처리 날짜 */
