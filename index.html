@@ -174,15 +174,16 @@
     </div>
   </div>
 
-  <!-- ===== 다른 카페 메뉴를 담으려 할 때 뜨는 알림 창 (처음엔 숨김) ===== -->
-  <div class="modal modal-top" id="switchModal">
+  <!-- ===== 확인 창 (처음엔 숨김) =====
+       다른 카페 메뉴 담기, 주문 취소처럼 한 번 더 물어볼 때 script.js의 askConfirm()이 내용을 채워 띄움 -->
+  <div class="modal modal-top" id="confirmModal">
     <div class="modal-box alert-box">
-      <div class="alert-icon">🛒</div>
-      <h2>한 번에 한 카페만 담을 수 있어요</h2>
-      <p id="switchMessage"></p>
+      <div class="alert-icon" id="confirmIcon"></div>
+      <h2 id="confirmTitle"></h2>
+      <p id="confirmMessage"></p>
       <div class="alert-buttons">
-        <button class="btn btn-ghost" onclick="cancelSwitchCafe()">취소</button>
-        <button class="btn btn-primary" onclick="confirmSwitchCafe()">비우고 담기</button>
+        <button class="btn btn-ghost" onclick="answerConfirm(false)">취소</button>
+        <button class="btn btn-primary" id="confirmOk" onclick="answerConfirm(true)"></button>
       </div>
     </div>
   </div>

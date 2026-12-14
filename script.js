@@ -233,6 +233,28 @@ function closeModal(id) {
   document.getElementById(id).classList.remove("open");
 }
 
+// 확인 창: 브라우저 기본 confirm() 대신 페이지 안에 직접 띄우는 창
+// (confirm()은 일부 브라우저에서 화면에 뜨지 않고 저절로 '취소'되기 때문)
+// o = { icon, title, message, okText, onOk }  →  확인 버튼을 누르면 onOk 실행
+let confirmAction = null;
+
+function askConfirm(o) {
+  document.getElementById("confirmIcon").textContent = o.icon;
+  document.getElementById("confirmTitle").textContent = o.title;
+  document.getElementById("confirmMessage").innerHTML = o.message;
+  document.getElementById("confirmOk").textContent = o.okText;
+  confirmAction = o.onOk;
+  openModal("confirmModal");
+}
+
+// 확인 창의 버튼: ok가 true면 확인, false면 취소
+function answerConfirm(ok) {
+  closeModal("confirmModal");
+  const action = confirmAction;
+  confirmAction = null;
+  if (ok && action) action();
+}
+
 // =====================================================
 // 4. 카페 목록 그리기 (검색 + 카테고리 + 정렬 반영)
 // =====================================================
@@ -336,17 +358,22 @@ function openMenu(cafeId) {
 // =====================================================
 // 6. 장바구니
 // =====================================================
-// 다른 카페 메뉴를 담으려 할 때, 알림 창에서 답을 기다리는 동안 기억해 둘 메뉴
-let pendingAdd = null;
-
 function addToCart(cafeId, menuIndex) {
-  // 다른 카페 메뉴가 이미 담겨 있으면 알림 창을 띄우고 멈춤
+  // 다른 카페 메뉴가 이미 담겨 있으면 확인 창을 띄움
   if (cart.cafeId !== null && cart.cafeId !== cafeId) {
-    pendingAdd = { cafeId, menuIndex };
-    document.getElementById("switchMessage").innerHTML =
-      `장바구니에 <strong>${findCafe(cart.cafeId).name}</strong> 메뉴가 담겨 있어요.<br>` +
-      `비우고 <strong>${findCafe(cafeId).name}</strong> 메뉴를 담을까요?`;
-    openModal("switchModal");
+    askConfirm({
+      icon: "🛒",
+      title: "한 번에 한 카페만 담을 수 있어요",
+      message:
+        `장바구니에 <strong>${findCafe(cart.cafeId).name}</strong> 메뉴가 담겨 있어요.<br>` +
+        `비우고 <strong>${findCafe(cafeId).name}</strong> 메뉴를 담을까요?`,
+      okText: "비우고 담기",
+      // "비우고 담기"를 누르면: 장바구니를 비운 뒤 다시 담기
+      onOk: () => {
+        cart = { cafeId: null, items: {} };
+        addToCart(cafeId, menuIndex);
+      },
+    });
     return;
   }
 
@@ -354,20 +381,6 @@ function addToCart(cafeId, menuIndex) {
   cart.items[menuIndex] = (cart.items[menuIndex] || 0) + 1; // 수량 1 증가
   updateCartCount();
   showToast(findCafe(cafeId).menu[menuIndex].name + "을(를) 담았어요");
-}
-
-// 알림 창의 "비우고 담기": 장바구니를 비운 뒤 기억해 둔 메뉴를 담음
-function confirmSwitchCafe() {
-  cart = { cafeId: null, items: {} };
-  closeModal("switchModal");
-  addToCart(pendingAdd.cafeId, pendingAdd.menuIndex);
-  pendingAdd = null;
-}
-
-// 알림 창의 "취소": 장바구니는 그대로 둠
-function cancelSwitchCafe() {
-  pendingAdd = null;
-  closeModal("switchModal");
 }
 
 // 수량 변경 (+1 또는 -1)
@@ -524,11 +537,19 @@ function submitOrder(event) {
 }
 
 function cancelOrder(number) {
-  if (!confirm("이 주문을 취소할까요?")) return;
-  const orders = loadOrders().filter((order) => order.number !== number);
-  saveOrders(orders);
-  renderOrders();
-  showToast("주문을 취소했어요");
+  // 확인 창에서 "주문 취소"를 눌러야 실제로 지움
+  askConfirm({
+    icon: "🧾",
+    title: "이 주문을 취소할까요?",
+    message: `주문번호 <strong>${number}</strong> 주문이 목록에서 사라져요.`,
+    okText: "주문 취소",
+    onOk: () => {
+      const orders = loadOrders().filter((order) => order.number !== number);
+      saveOrders(orders);
+      renderOrders();
+      showToast("주문을 취소했어요");
+    },
+  });
 }
 
 function renderOrders() {
