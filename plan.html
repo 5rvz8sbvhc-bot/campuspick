@@ -167,8 +167,22 @@
     .back { text-align: center; margin: 0 0 40px; }
     .back a { color: var(--muted); font-size: 14px; }
 
+    /* 맨 위 바로가기 줄: 웹앱, 고객센터, 입점 안내 */
+    .top-bar { background: var(--ink); font-size: 13px; }
+    .top-bar-inner {
+      max-width: 880px; margin: 0 auto; padding: 0 20px; height: 38px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .top-bar-text { color: #d6d3d1; }
+    .top-bar-links { display: flex; gap: 20px; }
+    .top-bar-links a { color: #fff; font-weight: 600; text-decoration: none; }
+    .top-bar-links a:hover { color: #f6b37a; }
+
     /* 휴대폰 화면 */
     @media (max-width: 700px) {
+      .top-bar-text { display: none; }
+      .top-bar-inner { justify-content: center; }
+      .top-bar-links { gap: 14px; font-size: 12px; }
       .paper { margin: 0; border-radius: 0; padding: 32px 20px; }
       .cover h1 { font-size: 30px; }
       .toc ol { columns: 1; }
@@ -179,12 +193,24 @@
     @media print {
       body { background: #fff; }
       .paper { box-shadow: none; margin: 0; padding: 0; max-width: none; }
-      .links, .back { display: none; }
+      .links, .back, .top-bar { display: none; }
       section { break-inside: avoid-page; }
     }
   </style>
 </head>
 <body>
+
+  <!-- ===== 맨 위 바로가기 줄 (인쇄할 때는 숨김) ===== -->
+  <div class="top-bar">
+    <div class="top-bar-inner">
+      <span class="top-bar-text">캠퍼스픽 서비스 기획서</span>
+      <nav class="top-bar-links">
+        <a href="index.html">🏠 웹앱 시연</a>
+        <a href="about.html">🙋 고객센터</a>
+        <a href="partner.html">🤝 입점 안내</a>
+      </nav>
+    </div>
+  </div>
 
   <main class="paper">
 
