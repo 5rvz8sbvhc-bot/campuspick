@@ -33,36 +33,66 @@ function lookupStatus(event) {
 // ---------- 2. 조회 결과 그리기 ----------
 function showResult(application) {
   // 예전에 저장된 신청서에는 단계가 없으므로 "신청 접수"로 봄
-  const current = APPLY_STEPS.findIndex((step) => step.key === (application.status || "received"));
+  const status = applyStatus(application);
+  const rejected = status === APPLY_REJECTED.key;
+  const history = application.history || [{ status: "received", at: application.date }];
   const date = new Date(application.date);
 
-  // 단계 표시: 지난 단계는 done, 지금 단계는 now
+  // 각 단계가 언제 처리됐는지 (운영팀 관리자 페이지에서 남긴 기록)
+  const doneAt = (key) => {
+    const record = history.find((h) => h.status === key);
+    return record ? ` · ${dateTimeText(record.at)}` : "";
+  };
+
+  // 지금 단계 번호 (반려면 반려되기 직전 단계)
+  let current = APPLY_STEPS.findIndex((step) => step.key === status);
+  if (rejected) {
+    const before = history.filter((h) => h.status !== APPLY_REJECTED.key).pop();
+    current = APPLY_STEPS.findIndex((step) => step.key === (before ? before.status : "received"));
+  }
+
+  // 단계 표시: 지난 단계는 done, 지금 단계는 now (입점 완료는 끝난 단계라 done)
   const steps = APPLY_STEPS.map((step, index) => {
-    const state = index < current ? "done" : index === current ? "now" : "";
+    const finished = index < current || (status === "approved" && index === current) || (rejected && index === current);
+    const state = finished ? "done" : index === current ? "now" : "";
     return `
       <li class="timeline-step ${state}">
-        <span class="timeline-dot">${index < current ? "✓" : index + 1}</span>
+        <span class="timeline-dot">${finished ? "✓" : index + 1}</span>
         <div>
-          <strong>${step.label}</strong>
+          <strong>${step.label}<span class="timeline-date">${index <= current ? doneAt(step.key) : ""}</span></strong>
           <p>${step.desc}</p>
         </div>
       </li>`;
   }).join("");
 
+  // 아래 안내 문장: 단계에 따라 다르게
+  let next;
+  if (rejected) {
+    next = `🙏 아쉽게도 이번 입점 신청은 <strong>반려</strong>됐어요 (${dateTimeText(history[history.length - 1].at)}).
+      자세한 이유는 <a href="#contact">입점 문의</a>로 연락 주시면 안내해 드려요.`;
+  } else if (status === "approved") {
+    next = `🎉 입점이 완료됐어요! <a href="owner.html">사장님 주문 관리</a>에 로그인해서 주문을 받아 보세요.`;
+  } else if (status === "received") {
+    next = `📞 담당자가 <strong>${contactDueText(application)}</strong>까지
+      ${escapeHtml(application.owner)} 사장님 연락처로 연락드려요.
+      급한 문의는 <a href="#contact">입점 문의</a>로 연락 주세요.`;
+  } else {
+    next = `📞 담당자가 ${escapeHtml(application.owner)} 사장님 연락처로 진행 상황을 안내해 드리고 있어요.
+      궁금한 점은 <a href="#contact">입점 문의</a>로 연락 주세요.`;
+  }
+
   document.getElementById("statusResult").innerHTML = `
-    <div class="status-result">
+    <div class="status-result${rejected ? " is-rejected" : ""}">
       <div class="status-result-head">
         <div>
-          <span class="badge">${APPLY_STEPS[current].label}</span>
+          <span class="badge apply-badge-${status}">${applyStatusLabel(status)}</span>
           <h3>${escapeHtml(application.shop)}</h3>
           <p class="cafe-meta">신청번호 ${application.number} · ${escapeHtml(application.category)} ·
             ${date.getMonth() + 1}월 ${date.getDate()}일 신청</p>
         </div>
       </div>
       <ol class="timeline">${steps}</ol>
-      <p class="status-next">📞 담당자가 <strong>${contactDueText(application)}</strong>까지
-        ${escapeHtml(application.owner)} 사장님 연락처로 연락드려요.
-        급한 문의는 <a href="#contact">입점 문의</a>로 연락 주세요.</p>
+      <p class="status-next">${next}</p>
     </div>`;
 
   document.getElementById("statusResult").scrollIntoView({ behavior: "smooth", block: "nearest" });

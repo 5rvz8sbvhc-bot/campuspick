@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>캠퍼스픽 운영팀 | 입점 신청 관리</title>
+  <meta name="description" content="캠퍼스픽 운영팀이 카페 입점 신청서를 검토하고 진행 단계를 관리하는 페이지">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <!-- 다른 페이지와 같은 디자인 파일을 함께 씀 -->
+  <link rel="stylesheet" href="style.css?v=4">
+</head>
+<body>
+
+  <!-- ===== 상단 메뉴 ===== -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="admin.html" class="logo">☕ 캠퍼스픽 <span class="logo-tag logo-tag-dark">운영팀</span></a>
+      <div class="header-actions">
+        <!-- 로그아웃 버튼: 로그인한 뒤에만 보임 -->
+        <button class="header-link header-button" id="logoutBtn" hidden>로그아웃</button>
+        <a href="about.html" class="header-link">← <span class="hide-mobile">고객센터로 </span>나가기</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== 1. 로그인 화면 ===== -->
+  <section class="section owner-section" id="loginView">
+    <div class="container">
+      <div class="login-box">
+        <p class="eyebrow">ADMIN LOGIN</p>
+        <h1>운영팀 로그인</h1>
+        <p class="section-desc">카페 입점 신청서를 검토하고 진행 단계를 관리하는 운영팀 전용 페이지예요.</p>
+
+        <!-- 로그인 폼: admin.js에서 처리 -->
+        <form id="loginForm" class="order-form">
+          <label>관리자 비밀번호 <input type="password" id="loginPassword" placeholder="비밀번호" required></label>
+          <p class="login-error" id="loginError"></p>
+          <button type="submit" class="btn btn-primary btn-full">로그인</button>
+        </form>
+
+        <div class="demo-note">
+          <strong>🔑 데모 계정</strong>
+          <p>비밀번호 <b>admin</b>을 입력하세요.</p>
+          <p class="note-small">과제용 가상 로그인이라 실제 보안 기능은 없어요. 입점 안내 페이지에서 신청서를 낸 뒤 같은 브라우저에서 로그인하면 그 신청서가 보여요.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 2. 입점 신청 관리 화면 (로그인 후에 보임) ===== -->
+  <section class="section owner-section" id="dashView" hidden>
+    <div class="container">
+
+      <div class="owner-head">
+        <div>
+          <p class="eyebrow">PARTNER APPLICATIONS</p>
+          <h1>입점 신청 관리</h1>
+          <p class="section-desc">신청서를 확인하고 다음 단계로 넘기면, 사장님이 고객센터에서 바로 진행 상황을 볼 수 있어요.</p>
+        </div>
+        <a href="partner.html#apply" target="_blank" class="btn btn-ghost btn-small">입점 신청 페이지 열기 ↗</a>
+      </div>
+
+      <!-- 요약 숫자 -->
+      <div class="owner-stats">
+        <div class="stat-card"><span>전체 신청</span><strong id="statTotal">0건</strong></div>
+        <div class="stat-card highlight"><span>새 신청 (확인 필요)</span><strong id="statNew">0건</strong></div>
+        <div class="stat-card"><span>검토·상담 중</span><strong id="statProgress">0건</strong></div>
+        <div class="stat-card"><span>입점 완료</span><strong id="statApproved">0건</strong></div>
+      </div>
+
+      <!-- 단계별로 골라 보기 (admin.js에서 버튼을 만듦) -->
+      <div class="filters" id="statusTabs"></div>
+
+      <!-- 신청서 목록 -->
+      <div id="applicationList"></div>
+    </div>
+  </section>
+
+  <!-- ===== 하단 정보 ===== -->
+  <footer class="footer">
+    <div class="container">
+      <p><strong>캠퍼스픽 운영팀</strong> · <a href="about.html">고객센터</a> · <a href="partner.html">입점 안내</a></p>
+      <p class="notice">※ 이 사이트는 비즈니스 프로그래밍 기초 기말 프로젝트용 가상 서비스입니다. 로그인과 신청 처리는 실제로 이루어지지 않으며, 신청 내용은 사용하는 브라우저에만 저장됩니다.</p>
+    </div>
+  </footer>
+
+  <!-- ===== 확인 창 (반려할 때 한 번 더 물어봄) ===== -->
+  <div class="modal modal-top" id="confirmModal">
+    <div class="modal-box alert-box">
+      <div class="alert-icon" id="confirmIcon"></div>
+      <h2 id="confirmTitle"></h2>
+      <p id="confirmMessage"></p>
+      <div class="alert-buttons">
+        <button class="btn btn-ghost" onclick="answerConfirm(false)">취소</button>
+        <button class="btn btn-primary" id="confirmOk" onclick="answerConfirm(true)"></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <!-- 공통 함수 → 입점 신청 관리 동작 순서로 불러옴 -->
+  <script src="common.js?v=4"></script>
+  <script src="admin.js?v=4"></script>
+</body>
+</html>

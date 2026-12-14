@@ -34,8 +34,10 @@ function submitApplication(event) {
     phone: document.getElementById("applyPhone").value,
     address: document.getElementById("applyAddress").value,
     date: new Date().toISOString(),
-    status: "received", // 처음 단계: 신청 접수 (실제 서비스라면 담당자가 다음 단계로 바꿈)
+    status: "received", // 처음 단계: 신청 접수 → 운영팀 관리자 페이지(admin.html)에서 다음 단계로 바꿈
   };
+  // 단계가 바뀐 기록 (언제 어떤 단계가 됐는지)
+  application.history = [{ status: "received", at: application.date }];
 
   // 브라우저 저장소에 신청서 목록으로 저장 (실제 서비스라면 서버로 보냄)
   const list = loadApplications();

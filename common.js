@@ -130,6 +130,26 @@ const APPLY_STEPS = [
   { key: "approved", label: "입점 완료", desc: "메뉴를 등록하고 주문을 받기 시작해요." },
 ];
 
+// 단계 목록에는 없지만, 운영팀이 신청을 받아들이지 않을 때 쓰는 상태
+const APPLY_REJECTED = { key: "rejected", label: "반려" };
+
+// 신청서의 지금 상태 (예전 신청서에는 상태가 없으므로 "신청 접수"로 봄)
+function applyStatus(application) {
+  return application.status || "received";
+}
+
+// 상태 이름 (예: "reviewing" → "담당자 검토")
+function applyStatusLabel(status) {
+  if (status === APPLY_REJECTED.key) return APPLY_REJECTED.label;
+  return APPLY_STEPS.find((step) => step.key === status).label;
+}
+
+// 날짜를 "12월 14일 19:05" 형태로
+function dateTimeText(isoText) {
+  const d = new Date(isoText);
+  return `${d.getMonth() + 1}월 ${d.getDate()}일 ${d.getHours()}:${String(d.getMinutes()).padStart(2, "0")}`;
+}
+
 // 담당자 연락 예정일: 신청일로부터 2일 뒤 (예: "12월 16일")
 function contactDueText(application) {
   const due = new Date(application.date);

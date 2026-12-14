@@ -1082,6 +1082,76 @@ img {
   min-height: 70vh;
 }
 
+/* =====================================================
+   운영팀 입점 신청 관리 페이지 (admin.html)
+   ===================================================== */
+.logo-tag-dark {
+  background: var(--ink);
+}
+
+/* 신청서 카드: 왼쪽 굵은 선 색으로 단계 구분 */
+.apply-card.apply-received { border-left-color: var(--accent); }
+.apply-card.apply-reviewing { border-left-color: #2f6db5; }
+.apply-card.apply-consulting { border-left-color: #7b5fb8; }
+.apply-card.apply-approved { border-left-color: #2e7d32; }
+.apply-card.apply-rejected { opacity: 0.65; }
+
+/* 단계 배지 (고객센터 신청 현황에서도 같이 씀) */
+.badge.apply-badge-received { background: var(--soft); color: var(--accent-dark); }
+.badge.apply-badge-reviewing { background: #e3eefb; color: #2f6db5; }
+.badge.apply-badge-consulting { background: #eee8f8; color: #6a4fa6; }
+.badge.apply-badge-approved { background: #e3f4e4; color: #2e7d32; }
+.badge.apply-badge-rejected { background: #f8e3e3; color: #b23b3b; }
+
+/* 신청 정보: 이름표 + 내용 두 칸 */
+.apply-info {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  gap: 6px 12px;
+  margin: 14px 0;
+  padding: 12px 16px;
+  background: var(--bg);
+  border-radius: 12px;
+  font-size: 14px;
+}
+
+.apply-info dt {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.apply-memo {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.apply-memo input {
+  flex: 1;
+  min-width: 0;
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font: inherit;
+  font-size: 14px;
+  background: #fffdf7;
+}
+
+.apply-history {
+  list-style: none;
+  padding: 0;
+  margin-bottom: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.apply-history li::before {
+  content: "• ";
+}
+
 /* 하단 정보의 링크: 어두운 배경에서 잘 보이게 */
 .footer a {
   color: #f6b37a;
@@ -1226,6 +1296,18 @@ img {
   border-color: var(--accent);
   color: #fff;
   box-shadow: 0 0 0 5px var(--soft);
+}
+
+/* 단계 옆에 작게 붙는 처리 날짜 */
+.timeline-date {
+  font-weight: 500;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* 반려된 신청: 안내 문장 배경을 붉은색으로 */
+.status-result.is-rejected .status-next {
+  background: #fbeeee;
 }
 
 .status-next {
@@ -1508,6 +1590,10 @@ img {
 .owner-actions {
   display: flex;
   gap: 8px;
+}
+
+.owner-actions .btn {
+  white-space: nowrap; /* 버튼 글자가 두 줄로 나뉘지 않게 */
 }
 
 .owner-empty {
