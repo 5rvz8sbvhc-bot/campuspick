@@ -6,6 +6,7 @@
 **🔗 사이트 바로가기**
 - 고객 페이지: https://5rvz8sbvhc-bot.github.io/campuspick/
 - 사장님(입점 안내) 페이지: https://5rvz8sbvhc-bot.github.io/campuspick/partner.html
+- 서비스 기획서: https://5rvz8sbvhc-bot.github.io/campuspick/plan.html
 
 ---
 
@@ -80,6 +81,7 @@
 ├── script.js          고객 페이지 동작 (카페 데이터, 검색, 장바구니, 주문)
 ├── partner.html       사장님 페이지
 ├── partner.js         사장님 페이지 동작 (수익 계산기, 입점 신청)
+├── plan.html          서비스 기획서 (문서 페이지)
 ├── common.js          두 페이지가 함께 쓰는 함수 (금액 표시, 알림 메시지)
 ├── illustrations.js   메뉴·카페 일러스트를 그리는 코드 (SVG)
 └── style.css          두 페이지가 함께 쓰는 디자인
