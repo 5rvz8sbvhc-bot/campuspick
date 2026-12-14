@@ -1152,6 +1152,34 @@ img {
   content: "• ";
 }
 
+/* 맨 위 바로가기 줄 (고객 페이지): 고객센터, 기획서, 사장님 주문 관리 */
+.top-bar {
+  background: var(--ink);
+  color: #d6d3d1;
+  font-size: 13px;
+}
+
+.top-bar-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 38px;
+}
+
+.top-bar-links {
+  display: flex;
+  gap: 20px;
+}
+
+.top-bar-links a {
+  color: #fff;
+  font-weight: 600;
+}
+
+.top-bar-links a:hover {
+  color: #f6b37a;
+}
+
 /* 하단 정보의 링크: 어두운 배경에서 잘 보이게 */
 .footer a {
   color: #f6b37a;
@@ -1793,6 +1821,15 @@ img {
 
   .contact-grid {
     grid-template-columns: 1fr; /* 연락처 한 줄에 하나씩 (이메일 주소가 잘리지 않게) */
+  }
+
+  .top-bar-inner {
+    justify-content: center; /* 휴대폰에서는 바로가기 3개를 가운데로 */
+  }
+
+  .top-bar-links {
+    gap: 14px;
+    font-size: 12px;
   }
 
   .status-form {
