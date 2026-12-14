@@ -336,18 +336,38 @@ function openMenu(cafeId) {
 // =====================================================
 // 6. 장바구니
 // =====================================================
+// 다른 카페 메뉴를 담으려 할 때, 알림 창에서 답을 기다리는 동안 기억해 둘 메뉴
+let pendingAdd = null;
+
 function addToCart(cafeId, menuIndex) {
-  // 다른 카페 메뉴가 이미 담겨 있으면 비울지 물어봄
+  // 다른 카페 메뉴가 이미 담겨 있으면 알림 창을 띄우고 멈춤
   if (cart.cafeId !== null && cart.cafeId !== cafeId) {
-    const ok = confirm("다른 카페의 메뉴가 담겨 있어요. 장바구니를 비우고 새로 담을까요?");
-    if (!ok) return;
-    cart = { cafeId: null, items: {} };
+    pendingAdd = { cafeId, menuIndex };
+    document.getElementById("switchMessage").innerHTML =
+      `장바구니에 <strong>${findCafe(cart.cafeId).name}</strong> 메뉴가 담겨 있어요.<br>` +
+      `비우고 <strong>${findCafe(cafeId).name}</strong> 메뉴를 담을까요?`;
+    openModal("switchModal");
+    return;
   }
 
   cart.cafeId = cafeId;
   cart.items[menuIndex] = (cart.items[menuIndex] || 0) + 1; // 수량 1 증가
   updateCartCount();
   showToast(findCafe(cafeId).menu[menuIndex].name + "을(를) 담았어요");
+}
+
+// 알림 창의 "비우고 담기": 장바구니를 비운 뒤 기억해 둔 메뉴를 담음
+function confirmSwitchCafe() {
+  cart = { cafeId: null, items: {} };
+  closeModal("switchModal");
+  addToCart(pendingAdd.cafeId, pendingAdd.menuIndex);
+  pendingAdd = null;
+}
+
+// 알림 창의 "취소": 장바구니는 그대로 둠
+function cancelSwitchCafe() {
+  pendingAdd = null;
+  closeModal("switchModal");
 }
 
 // 수량 변경 (+1 또는 -1)

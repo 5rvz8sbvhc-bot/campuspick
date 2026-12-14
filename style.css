@@ -1040,6 +1040,47 @@ img {
 /* =====================================================
    알림 메시지
    ===================================================== */
+/* 다른 카페 메뉴를 담을 때 뜨는 알림 창: 메뉴 창 위에 보이도록 더 앞에 둠 */
+.modal-top {
+  z-index: 25;
+}
+
+.alert-box {
+  max-width: 400px;
+  text-align: center;
+}
+
+.alert-icon {
+  font-size: 40px;
+  margin-bottom: 8px;
+}
+
+.alert-box h2 {
+  font-size: 20px;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+.alert-box p {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.alert-box strong {
+  color: var(--ink);
+}
+
+.alert-buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.alert-buttons .btn {
+  flex: 1;
+}
+
 .toast {
   position: fixed;
   bottom: 30px;
